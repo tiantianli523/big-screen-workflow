@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mastergo": {
+      "command": "node",
+      "args": [
+        "<absolute-path-to>/node_modules/@mastergo/vibe-mcp/dist/index.js",
+        "--url=http://127.0.0.1:30678"
+      ]
+    }
+  }
+}

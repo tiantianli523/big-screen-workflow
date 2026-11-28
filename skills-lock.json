@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "frontend-slides": {
+      "source": "zarazhangrui/frontend-slides",
+      "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "1c6781287ffc504332ec81a61bc7766d2fcee8d2c99d76a463e53bba4c55b840"
+    },
+    "html-ppt": {
+      "source": "lewislulu/html-ppt-skill",
+      "commit": "fd1629067909ff55b36b905476de4e5f26062a1f",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "d85695662e71864fabfab3106a40e942b3d783f5270d786672fbb784ba237336"
+    }
+  }
+}

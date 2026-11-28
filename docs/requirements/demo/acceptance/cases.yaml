@@ -1,0 +1,39 @@
+schema_version: 1
+requirement_id: demo
+cases:
+  - id: DEMO-UI-001
+    phase: both
+    requirement_ref: DEMO-REQ-UI
+    title: 1920×1080 下核心 UI 与模拟约束一致
+    automation: cdp
+    preconditions: [应用运行于 127.0.0.1:8080, CDP 视口为 1920×1080]
+    steps: [打开首页, 等待销售额与趋势图, 固定动画后截图并读取 DOM]
+    expected: [标题 40px/600, KPI 42px/600/#37D5FF, 图表面板 1168×480, 无控制台错误]
+    evidence: [screenshot, dom-metrics, console]
+  - id: DEMO-FLOW-001
+    phase: pre
+    requirement_ref: DEMO-REQ-MOCK
+    title: Mock 成功、空数据与错误状态可用
+    automation: cdp
+    preconditions: [APP_API_MODE=mock]
+    steps: [验证成功数据, 打开 ?mockScenario=empty, 打开 ?mockScenario=error]
+    expected: [成功 KPI 为 ¥128600, 空态可见, 错误 role=alert 可见]
+    evidence: [dom-text, screenshot]
+  - id: DEMO-API-001
+    phase: post
+    requirement_ref: DEMO-REQ-HTTP
+    title: HTTP DTO 经适配器显示内部模型
+    automation: cdp
+    preconditions: [APP_API_MODE=http, 本地 fixture 运行于 3100]
+    steps: [打开首页, 采集 /api/summary 与 /api/trend 响应]
+    expected: [两个请求 HTTP 200, KPI 为 ¥256800, 订单数 652, 无控制台错误]
+    evidence: [network, dom-text, screenshot]
+  - id: DEMO-MANUAL-001
+    phase: both
+    requirement_ref: DEMO-REQ-MASTERGO
+    title: 真实 MasterGo 还原度复核
+    automation: manual
+    preconditions: [用户提供真实 MasterGo 设计稿]
+    steps: [对照真实设计稿复核]
+    expected: [用户确认真实设计约束已替换模拟约束]
+    evidence: [manual-confirmation]

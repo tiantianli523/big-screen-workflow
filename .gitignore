@@ -1,0 +1,14 @@
+node_modules/
+.agents/
+.mcp.json
+dist/
+artifacts/
+test-results/
+playwright-report/
+.env
+.env.local
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store
+*.log
+docs/sharing

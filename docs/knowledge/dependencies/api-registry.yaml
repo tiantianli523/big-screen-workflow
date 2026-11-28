@@ -1,0 +1,78 @@
+schema_version: 1
+packages:
+  - package: react
+    version: 17.0.2
+    apis:
+      - name: hooks
+        import: "import { useCallback, useEffect, useRef, useState } from 'react'"
+        signature: "useState(initial); useEffect(effect, deps); useRef(initial); useCallback(fn, deps)"
+        source: "https://github.com/facebook/react/blob/v17.0.2/packages/react/src/ReactHooks.js"
+      - name: PropsWithChildren
+        import: "import { PropsWithChildren } from 'react'"
+        signature: "PropsWithChildren<P> = P & { children?: ReactNode }"
+        source: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/v17/index.d.ts"
+  - package: react-dom
+    version: 17.0.2
+    apis:
+      - name: render
+        import: "import ReactDOM from 'react-dom'"
+        signature: "ReactDOM.render(element, container)"
+        source: "https://github.com/facebook/react/blob/v17.0.2/packages/react-dom/src/client/ReactDOM.js"
+  - package: antd
+    version: 4.12.3
+    apis:
+      - name: Button
+        import: "import Button from 'antd/es/button'"
+        signature: "<Button onClick={handler} loading={boolean}>text</Button>"
+        source: "https://github.com/ant-design/ant-design/blob/4.12.3/components/button/button.tsx"
+      - name: DatePicker-Moment-default
+        import: "import { DatePicker } from 'antd'"
+        signature: "DatePicker value uses moment.Moment by default"
+        source: "https://github.com/ant-design/ant-design/blob/4.12.3/components/date-picker/index.en-US.md"
+      - name: global-css
+        import: "import 'antd/dist/antd.css'"
+        signature: "side-effect CSS import"
+        source: "https://github.com/ant-design/ant-design/blob/4.12.3/package.json"
+  - package: echarts
+    version: 5.6.0
+    apis:
+      - name: modular-imports
+        import: "import * as echarts from 'echarts/core'; echarts.use([...])"
+        signature: "register charts, components and CanvasRenderer before init"
+        source: "https://echarts.apache.org/handbook/en/basics/import/"
+      - name: lifecycle
+        import: "import * as echarts from 'echarts/core'"
+        signature: "echarts.init(element); chart.setOption(option); chart.resize(); chart.dispose()"
+        source: "https://echarts.apache.org/en/api.html#echarts.init"
+  - package: dayjs
+    version: 1.11.13
+    apis:
+      - name: parse-format
+        import: "import dayjs from 'dayjs'"
+        signature: "dayjs(value).format('YYYY-MM-DD HH:mm')"
+        source: "https://day.js.org/docs/en/displaying/format"
+      - name: plugins
+        import: "import plugin from 'dayjs/plugin/pluginName'; dayjs.extend(plugin)"
+        signature: "dayjs.extend(plugin)"
+        source: "https://day.js.org/docs/en/plugin/loading-into-browser"
+  - package: moment
+    version: 2.30.1
+    apis:
+      - name: parse-format
+        import: "import moment from 'moment'"
+        signature: "moment(value).format('YYYY-MM-DD HH:mm')"
+        source: "https://momentjs.com/docs/#/displaying/format/"
+  - package: typescript
+    version: 5.9.3
+    apis:
+      - name: strict-checking
+        import: "tsconfig.json compilerOptions.strict = true"
+        signature: "tsc --noEmit"
+        source: "https://www.typescriptlang.org/tsconfig/strict.html"
+  - package: webpack
+    version: 4.47.0
+    apis:
+      - name: DefinePlugin
+        import: "const { DefinePlugin } = require('webpack')"
+        signature: "new DefinePlugin({ CONSTANT: JSON.stringify(value) })"
+        source: "https://v4.webpack.js.org/plugins/define-plugin/"

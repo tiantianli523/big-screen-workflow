@@ -1,0 +1,19 @@
+schema_version: 1
+requirement_id: demo
+design:
+  width: 1920
+  height: 1080
+source:
+  type: simulated
+  reference: ui-spec.md
+colors:
+  page_background: "#071426"
+  primary: "#37D5FF"
+typography:
+  page_title: { font_size: 40, font_weight: 600, line_height: 56, color: "#FFFFFF" }
+  kpi_value: { font_size: 42, font_weight: 600, line_height: 56, color: "#37D5FF" }
+spacing:
+  page_padding: 40
+  panel_gap: 24
+layout:
+  chart_panel: { width: 1168, height: 480, margin_top: 32, padding: 24 }

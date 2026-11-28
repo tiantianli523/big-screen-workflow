@@ -1,0 +1,14 @@
+schema_version: 1
+requirement_id: "<requirement-id>"
+design:
+  width: 1920
+  height: 1080
+source:
+  type: simulated
+  reference: ui-spec.md
+tokens: {}
+components: []
+# 每个组件：id、source_layer_id、preview_asset_id。
+special_components: []
+# 每个特殊组件：id、component_id、preview_asset_id、triggers、layers、acceptance_case_ids。
+# 每个子层：id、role、source_layer_id、resource_asset_ids；可选 preview_asset_id。

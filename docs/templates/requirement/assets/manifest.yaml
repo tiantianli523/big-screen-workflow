@@ -1,0 +1,7 @@
+schema_version: 1
+requirement_id: "<requirement-id>"
+assets: []
+# 每个条目记录：id、kind、path、status、source_layer_id、name。
+# kind：page-preview/component-preview/special-preview/icon/background/decoration/font。
+# status：archived/unavailable/missing/damaged；非 archived 必须填写 reason。
+# 组件截图另填 component_id；特殊子层另填 special_component_id、sublayer_id。

@@ -1,0 +1,18 @@
+schema_version: 1
+requirement_id: "<requirement-id>"
+cases:
+  - id: "CASE-001"
+    phase: pre
+    requirement_ref: "REQ-001"
+    title: "<case-title>"
+    automation: cdp
+    preconditions: ["<precondition>"]
+    steps: ["<step>"]
+    expected: ["<expected-result-and-basis>"]
+    evidence: ["screenshot"]
+# 特殊组件用例另填：
+# special_component_id: "<special-component-id>"
+# layer_ids: ["<covered-layer-id>"]
+# design_asset_ids: ["<local-manifest-asset-id>"]
+# check_types: ["visual", "geometry", "computed-style", "resource", "font"]
+# 只保留实际需要的 resource/font；visual、geometry、computed-style 为每个特殊组件必检。
