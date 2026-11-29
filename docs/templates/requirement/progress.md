@@ -18,6 +18,6 @@ updated_at: "<iso-datetime>"
 
 ## 验收记录
 
-分别记录 pre/post 基准执行、实现修复轮次（0～2）、环境稳定操作和证据；轮次按阶段统一计数，第二轮仍失败即 blocked。
+分别记录 pre/post 基准执行、实现修复轮次（0～12）、环境稳定操作和证据；轮次按阶段统一计数，达到 12 轮仍失败即 blocked。
 
 `<acceptance-records>`

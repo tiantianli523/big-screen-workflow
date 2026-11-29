@@ -1,0 +1,93 @@
+.bubbleRoot {
+  position: absolute;
+  pointer-events: none;
+}
+
+.bubbleFrame {
+  width: 100%;
+  height: 94px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 气泡在 kiosk 左侧时指针在右（镜像指针资产 + row-reverse）。 */
+.bubbleFrameLeft {
+  flex-direction: row-reverse;
+}
+
+.bubblePointer {
+  width: 22px;
+  height: 94px;
+  flex: none;
+  display: block;
+}
+
+.bubblePanel {
+  width: calc(100% - 22px);
+  height: 94px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  border-top: 2px solid #0af0ff;
+  box-shadow: 0 0 5px 0 rgba(1, 25, 105, 0.5);
+}
+
+.bubblePanelLeft {
+  border-top: 0;
+  border-bottom: 2px solid #0af0ff;
+}
+
+.bubbleContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.bubbleLabel {
+  color: #fcfcfc;
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 21px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bubbleLine {
+  width: 18px;
+  height: 1px;
+  flex: none;
+  display: block;
+}
+
+.bubbleStatusBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bubbleStatusTitle {
+  color: #fcfcfc;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bubbleStatusValue {
+  color: var(--status-color);
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+  white-space: nowrap;
+}

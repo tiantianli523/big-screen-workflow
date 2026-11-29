@@ -13,3 +13,4 @@
 ## 需求列表
 
 - [模板自验示例](demo/)
+- [PAM 自助值机运营大屏](pam-self-service-screen/)

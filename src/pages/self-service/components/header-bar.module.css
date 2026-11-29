@@ -1,0 +1,193 @@
+.headerBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 96px;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.headerWing {
+  position: absolute;
+  display: block;
+  height: 95px;
+  z-index: 0;
+}
+
+.headerLeftWing {
+  left: -0.5px;
+  top: 1px;
+  width: 666px;
+}
+
+.headerCenterWing {
+  left: 619px;
+  top: 0;
+  width: 681px;
+}
+
+.headerRightWing {
+  right: 0;
+  top: 1px;
+  width: 666px;
+}
+
+.headerClockGroup {
+  position: absolute;
+  left: 114px;
+  bottom: 12px;
+  width: 334px;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 3;
+}
+
+.headerClockBlock {
+  position: relative;
+  width: 131px;
+  height: 60.83px;
+  flex: none;
+}
+
+.headerClock {
+  position: absolute;
+  left: 0;
+  bottom: 18.83px;
+  color: #fcfcfc;
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 42px;
+  white-space: nowrap;
+}
+
+.headerDateRow {
+  position: absolute;
+  left: 3px;
+  top: 40.83px;
+  width: 125.08px;
+  height: 20px;
+}
+
+.headerDate {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: #fcfcfc;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.headerWeekday {
+  position: absolute;
+  left: 89.08px;
+  bottom: 2.33px;
+  color: #9b9b9b;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.headerDivider {
+  width: 1px;
+  height: 24px;
+  flex: none;
+  display: block;
+}
+
+.headerCollected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.headerClockIcon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: block;
+}
+
+.headerCollectedText {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.headerCollectedTime {
+  color: #fcfcfc;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.headerCollectedLabel {
+  color: #b8b8b8;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.headerTitle {
+  position: absolute;
+  left: 836px;
+  top: 10px;
+  z-index: 5;
+  white-space: nowrap;
+  font-family: 'Alimama ShuHeiTi', 'MiSans', 'Microsoft YaHei', SimHei, sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 59px;
+  letter-spacing: 8.4px;
+  background-image: linear-gradient(180deg, #ffffff 0%, #c9e0ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(252, 252, 252, 0.58);
+}
+
+.headerCopyrightGroup {
+  position: absolute;
+  left: 1430px;
+  top: 37px;
+  width: 330.44px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 4;
+}
+
+.headerLogo {
+  width: 60.44px;
+  height: 32px;
+  flex: none;
+  object-fit: cover;
+  display: block;
+}
+
+.headerCopyrightText {
+  display: flex;
+  flex-direction: column;
+  color: #b8b8b8;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.headerCopyrightText span:first-child {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.headerCopyrightText span:last-child {
+  font-size: 12px;
+  line-height: 16px;
+}

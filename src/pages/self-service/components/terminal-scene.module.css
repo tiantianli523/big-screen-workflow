@@ -1,0 +1,72 @@
+.sceneRoot {
+  position: absolute;
+  left: 411px;
+  top: 165px;
+  width: 1098.14px;
+  height: 690.19px;
+  z-index: 1;
+  overflow: visible;
+}
+
+.sceneGlow {
+  position: absolute;
+  left: 54px;
+  top: -69px;
+  width: 999px;
+  height: 776.61px;
+  display: block;
+  pointer-events: none;
+}
+
+.islandRoot {
+  position: absolute;
+  pointer-events: none;
+}
+
+.islandBase,
+.islandDecor,
+.islandKiosk,
+.islandLabel {
+  position: absolute;
+  display: block;
+}
+
+.islandBase {
+  left: 0;
+  top: 16.87%;
+  width: 100%;
+  height: 83.13%;
+}
+
+.islandDecor {
+  left: 88.44%;
+  top: 58.42%;
+  width: 23.77%;
+  height: 34.43%;
+}
+
+.islandBase,
+.islandDecor,
+.islandLabel {
+  pointer-events: none;
+}
+
+.islandKiosk {
+  object-fit: fill;
+  pointer-events: auto;
+}
+
+/* R12 回退到设计原型：2D rotate(-32.25deg)、origin 0 0；基准 74.65%/72.24% = 354.96/229.01px。 */
+.islandLabel {
+  left: 74.65%;
+  top: 72.24%;
+  transform: rotate(-32.25deg);
+  transform-origin: 0 0;
+  color: #ffffff;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 33px;
+  white-space: nowrap;
+  z-index: 50;
+}

@@ -23,7 +23,7 @@ test('acceptance workflow traces special components to layered cases and local e
   assert.match(skill, /本地.*截图|本地.*归档/);
 });
 
-test('both acceptance phases allow at most four implementation repair rounds', () => {
+test('both acceptance phases allow at most twelve implementation repair rounds', () => {
   for (const path of [
     '.claude/skills/cdp-acceptance/SKILL.md',
     '.claude/skills/cdp-acceptance/visual-calibration.md',
@@ -34,7 +34,7 @@ test('both acceptance phases allow at most four implementation repair rounds', (
     assert.doesNotMatch(document, /两轮|三轮|最多\s*2\s*轮|最多\s*3\s*轮/, `${path} must not retain an outdated round limit`);
   }
   const skill = read('.claude/skills/cdp-acceptance/SKILL.md');
-  assert.match(skill, /四轮|4\s*轮/);
+  assert.match(skill, /十二轮|12\s*轮/);
   assert.match(skill, /按阶段统一计数/);
   assert.match(skill, /基准执行/);
 });

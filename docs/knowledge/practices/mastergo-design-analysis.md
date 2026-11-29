@@ -1,9 +1,9 @@
 ---
 name: mastergo-design-analysis
-description: MasterGo 页面与组件拆解流程：证据链、特殊组件、本地归档与 CDP 验收
+description: MasterGo 页面与组件拆解流程：证据链、特殊组件、本地归档、D2C 偏差核对与 CDP 验收
 type: practice
-tags: [mastergo, design-extraction, special-component, assets, acceptance]
-verified_on: 2026-11-25
+tags: [mastergo, design-extraction, special-component, assets, acceptance, d2c, gradient, instance-position, font-acquisition]
+verified_on: 2026-11-29
 ---
 
 # MasterGo 页面与组件拆解流程
@@ -193,7 +193,7 @@ verified_on: 2026-11-25
 2. 检查实际请求、响应状态、DTO 映射、错误、重试和适用的心跳/轮询/WebSocket。
 3. 保留脱敏网络证据和截图，真实接口不可用则报告未执行或阻塞。
 
-明确实现缺陷在联调前、联调后各自最多修复复验四轮；初次基准执行不占轮次，按阶段统一计数，第四轮仍失败即阻塞。每轮先出修复方案再交 subAgent 执行。涉及设计或需求变化时先询问，不能修改既定阈值迎合实现。
+明确实现缺陷在联调前、联调后各自基础 4 轮、自动追加最多 8 轮、累计上限 12 轮修复复验；初次基准执行不占轮次，按阶段统一计数，第 12 轮仍失败即阻塞。每轮先出修复方案再交 subAgent 执行。涉及设计或需求变化时先询问，不能修改既定阈值迎合实现。
 
 ## 9. 失败处理与复核清单
 
@@ -216,3 +216,29 @@ verified_on: 2026-11-25
 - 当前状态：尚未取得页面清单、整页预览、组件清单或节点 DSL。
 - 原因：当前会话没有加载可调用的 MasterGo MCP 工具；不能把 CLI 显示已连接等同于本会话工具可调用。
 - 下一步：重新加载当前会话的 MCP 配置后，先枚举页面；多页面时由用户选择，再按本流程执行。
+
+## 11. D2C 导出偏差与核对清单（2026-11-29）
+
+来源：`pam-self-service-screen` 的 EC-PAM-001/002/011/012/013/015/016（详见该需求 `experience-candidates.md` 与 `visual-calibration.md`）。以下均为实测确认，不是推测。
+
+### 事实
+
+- **实例坐标缺失**：`get_selection_node` 返回的 40 个 `ui-component` 只有 name/props 与尺寸（70.54×126.66），没有 left/top；父组无 flex/grid 可推导。用 1x 预览的状态灯连通区域反推实例左上角，按父组坐标换算。
+- **HTML 导出 flex 与外框不一致**：donut 卡导出 224×180、趋势卡 136/145，而预览 224×206、132/141；直接按导出 HTML 布局会整体错位。
+- **`background-image` 重复填充**：D2C 给装饰 `<img>` 的 `background-image` 是 MasterGo 渲染器的形状填充/遮罩提示；归档 SVG 已含 fill 时再叠 CSS 背景，会把细线画成整块粗色条（online 20.25%→10.88%、table 12.01%→7.76%）。
+- **渐变方向翻转**：设计柱 SVG 的 rect 带 `transform="matrix(-1,0,0,-1,…)"`，objectBoundingBox 渐变随形状翻转；声明的 `linear-gradient(180deg,#2363e400 0%,#1890ff 100%)` 渲染为顶部 #1890FF 不透明 → 底部透明。按声明字面写 ECharts stops 会做反。
+- **字体获取**：Alimama ShuHeiTi 可从 npm `@fontpkg/alimama-shu-hei-ti@1.0.5` 取得 Bold woff2；归档后 `@font-face` 真实加载。
+- **资源 API**：MCP 文本结果可能只给临时 Artifact，不含 assetManifest/SVG；本地 MasterGo 服务的 `getSelectionNode` 可返回 `assetManifest/svg/image`，按 `logicalPath` 归档。
+- **层叠**：页面底色层在 DSL 中为 z-index 2（场景 z1 之上）；未按 DSL 还原会使场景区域差异 10.85%→7.76%。
+
+### 处理方式
+
+1. 提取阶段就把上述偏差写入 `ui-spec.md` 的“事实/计算/假设/未决”区，并注明采用预览几何还是 DSL 内部样式。
+2. 装饰层每层只保留一种填充来源（优先归档 SVG 自带填充）；首个组件轮次读取 computed `background-image` 与 SVG 源核对。
+3. 渐变/翻转形状先在设计预览顶部、底部采样像素确认方向，再写图表 stops；同页不同图表逐图核实。
+4. 字体先检索 npm/团队库并归档真实文件；无法取得才记阻塞/fallback，不用近似字体。
+5. 视觉基线使用同渲染器设计基线；基线几何/样式变更必须引用设计证据，禁止复制实现值维持 0%（见 [视觉验收基线口径](visual-acceptance-baseline.md)）。
+
+### 证据
+
+`pam-self-service-screen` 的 `assets/baseline/`、`artifacts/pam-self-service-screen/baseline/`、`r7-*`、`r11-*`、`r12-*`、`t15-*`；技能 `.claude/skills/mastergo-ui/SKILL.md` 的“D2C 已知偏差与强制核对”；`.claude/skills/cdp-acceptance/visual-calibration.md` §3.1–§3.3。

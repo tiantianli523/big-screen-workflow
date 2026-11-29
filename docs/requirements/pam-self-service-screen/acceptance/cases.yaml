@@ -1,0 +1,641 @@
+schema_version: 1
+requirement_id: pam-self-service-screen
+cases:
+  - id: PAM-UI-001
+    phase: both
+    requirement_ref: PAM-REQ-UI
+    title: 1920×1080 页面布局与 DOM 几何
+    automation: cdp
+    preconditions:
+      - 应用运行于 127.0.0.1:8080 的 Mock 模式
+      - CDP 视口为 1920×1080
+      - 时钟冻结
+    steps:
+      - 打开首页
+      - 等待首屏数据与图表渲染完成
+      - 读取各区块 bounding box 与 computed style
+      - 截图
+    expected:
+      - 标题栏 1920×96 且位于 0,0
+      - 顶部筛选 511×40 且位于 912,118
+      - 左侧面板 456×946 且位于 25,114
+      - 场景 1098.14×690.19 且位于 411,165
+      - 底部表格 926×237 且位于 497,829
+      - 右上在线用户 456.13×116 且位于 1440,114
+      - 右侧设备面板 456×828 且位于 1443,243
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-geometry
+      - computed-style
+      - console
+  - id: PAM-UI-002
+    phase: pre
+    requirement_ref: PAM-REQ-MOCK
+    title: Mock 成功态展示值镜像设计
+    automation: cdp
+    preconditions:
+      - APP_API_MODE=mock
+      - 默认筛选
+      - 固定数据
+    steps:
+      - 打开首页
+      - 读取指标/环形图/设备/在线用户/表格文本
+      - 读取 11 个 ECharts canvas 与 data-chart-ready
+      - hover 趋势柱与环形弧段，读取 .pam-chart-tooltip
+    expected:
+      - 三个操作指标均为 2,120
+      - 单人值机 2300 且多人值机 2700
+      - 右侧六项设备均为 13,120
+      - 在线用户 100 且今日峰值 120
+      - 表格 5 行均为 A01/104/单54/多50/54/0/160
+      - 默认不渲染任何 kiosk 气泡（仅 hover 显示，见 PAM-FLOW-004 / PAM-SC-BUBBLE-001）
+      - Mock 默认 4 个岛 A/J/C/H 且共 40 台设备
+      - 值机数据 24 点双系列 44/79
+      - 登机与航班控制 24 点使用设计镜像数组
+      - 图表 canvas 11（3 趋势+6 设备+2 环形）且 data-chart-ready 11
+      - hover 后 .pam-chart-tooltip 可见且包含数据
+      - Mock 模式无 /api/ 或跨域意外请求
+    evidence:
+      - screenshot
+      - dom-text
+      - chart-data
+      - chart-tooltip
+      - console
+      - network
+  - id: PAM-VIS-001
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 整页视觉对比（同渲染器设计基线，机器 3%）
+    automation: cdp
+    design_asset_ids:
+      - design-baseline
+      - page-overview
+    preconditions:
+      - APP_API_MODE=mock
+      - 1920×1080
+      - 时钟冻结 2022-08-23 09:01:00
+      - 动画关闭
+      - 同渲染器设计基线 PNG 已归档
+    steps:
+      - 打开首页并等待首屏与图表渲染完成
+      - 截图整页
+      - 与 design-baseline.png 像素比对
+    expected:
+      - 整页像素差异比 ratio <3%
+      - 图表区域比较对象为 ECharts 设计规格基线（shared chart-spec.json；用户 2026-11-29 决策）
+      - 断言失败时输出实际 ratio 与差异图，不得转为人工复核通过
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - diff
+      - ratio
+      - console
+  - id: PAM-VIS-002
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 逐组件视觉截图对比（机器 3%）
+    automation: cdp
+    design_asset_ids:
+      - design-baseline
+      - cmp-header-bar
+      - cmp-filter-bar
+      - cmp-left-panel
+      - cmp-operation-metrics
+      - cmp-donut-card-single
+      - cmp-donut-card-multi
+      - cmp-chart-checkin
+      - cmp-chart-boarding
+      - cmp-chart-flight-control
+      - cmp-terminal-scene
+      - cmp-bottom-table
+      - cmp-right-online-users
+      - cmp-right-device-panel
+      - cmp-device-chart-boarding-pass
+      - cmp-device-chart-bag-tag
+      - cmp-device-chart-id-card
+      - cmp-device-chart-passport
+      - cmp-device-chart-face
+      - cmp-device-chart-barcode
+      - sp-gauge-1
+      - sp-gauge-2
+      - sp-gauge-3
+      - cmp-bubble-h01
+      - cmp-bubble-a01
+    preconditions:
+      - APP_API_MODE=mock
+      - 1920×1080
+      - 时钟冻结
+      - 组件与设计预览已归档
+    steps:
+      - 逐个截图标题栏/筛选/左侧面板/指标/环形图/趋势图/场景/表格/在线/设备/气泡/仪表
+      - 与 design-baseline.png 同坐标裁剪逐组件像素比对
+    expected:
+      - 每个组件均输出 ratio 与差异图
+      - 全部组件 ratio <3%；任一组件 ≥3% 即失败
+      - 图表组件与 ECharts 设计规格基线比较（shared chart-spec.json）；其余组件与设计 DOM 基线比较
+      - 不得把文字/图表差异转为人工复核或记录通过
+    evidence:
+      - screenshots
+      - diffs
+      - ratios
+      - console
+  - id: PAM-FLOW-001
+    phase: pre
+    requirement_ref: PAM-REQ-INTERACTION
+    title: 筛选、搜索、收起/展开与故障态
+    automation: cdp
+    preconditions:
+      - APP_API_MODE=mock
+      - 默认数据
+    steps:
+      - 切换时间下拉为 5分钟
+      - 切换航站楼
+      - 切换自助值机为故障
+      - 搜索 A01
+      - 清空搜索
+      - 点击右侧收起
+      - 再次点击展开
+    expected:
+      - 筛选变化触发重新取数且页面不崩溃
+      - 故障筛选仅显示 A 岛第 10 台红色设备（气泡默认不渲染）
+      - A01 搜索过滤表格与设备；气泡由 hover 用例单独覆盖
+      - 收起后 6 张设备图隐藏且按钮变为展开
+      - 展开后恢复
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-text
+      - dom-geometry
+      - console
+  - id: PAM-FLOW-002
+    phase: pre
+    requirement_ref: PAM-REQ-STATE
+    title: 加载、空数据与错误态
+    automation: cdp
+    preconditions:
+      - APP_API_MODE=mock
+      - 支持 mockScenario 查询参数
+    steps:
+      - 打开 ?mockScenario=loading
+      - 打开 ?mockScenario=empty
+      - 打开 ?mockScenario=error
+      - 点击重试
+    expected:
+      - 加载态显示占位且页面不崩溃
+      - 空态指标为 0/-- 且表格显示暂无数据
+      - 错误态显示 role=alert 与重试按钮
+      - 重试可恢复
+      - 无未处理异常
+    evidence:
+      - screenshot
+      - dom-text
+      - console
+  - id: PAM-FLOW-003
+    phase: pre
+    requirement_ref: PAM-REQ-ISLANDS
+    title: 中间岛数量与 ID 由数据驱动
+    automation: cdp
+    preconditions:
+      - APP_API_MODE=mock
+      - ?mockScenario=islands
+    steps:
+      - 打开 ?mockScenario=islands
+      - 读取岛数量、岛标签与每岛设备数量
+      - 检查无 A/J/C/H 硬编码残留
+    expected:
+      - 渲染 3 个岛
+      - 岛标签来自数据 N1岛/N2岛/N3岛
+      - 每岛 2 台设备，共 6 台
+      - 设备故障态仍由 status 驱动
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-text
+      - dom-geometry
+      - console
+  - id: PAM-FLOW-004
+    phase: pre
+    requirement_ref: PAM-REQ-INTERACTION
+    title: 场景 kiosk hover 显示/隐藏气泡
+    automation: cdp
+    design_asset_ids:
+      - design-baseline
+      - cmp-bubble-h01
+      - cmp-bubble-a01
+    preconditions:
+      - APP_API_MODE=mock
+      - 默认数据
+      - 1920×1080
+    steps:
+      - 打开首页并等待首屏与图表渲染完成
+      - 确认默认没有任何 kiosk 气泡
+      - hover kiosk-H01，读取气泡可见性、文本、颜色、mode/side/pointerSide 与 bounding box
+      - 移出后确认气泡隐藏
+      - hover kiosk-A01，读取未在用红色与自动锚定结果
+      - hover J05/J01、故障 kiosk A10 与 C09，确认对应气泡可见、mode/side/状态正确
+      - hover 近右缘 kiosk H10，确认 panel 翻到 tip 左侧、指针在右
+      - 再次移出，确认气泡隐藏
+    expected:
+      - 默认 `[data-testid^="bubble-"]` 数量为 0
+      - hover kiosk-H01 → bubble-H01 可见、含 H01/在用、绿色；146×94；mode=above、side=right、pointerSide=left；panel 底 = kiosk 顶 y、tip x = kiosk.x+0.641w；完全位于场景框内
+      - hover kiosk-A01 → bubble-A01 可见、含 A01/未在用、红色；145×94；mode=above、side=right、pointerSide=left
+      - hover J05 → 146×94、mode=above、side=right；J01 上方空间不足（kiosk 顶 y - 94 < 场景顶）→ mode=side、side=right、垂直中心对齐；C09 → 146×94、mode=above、side=right；A10（故障）→ 未在用/红色、mode=above、side=right
+      - H10 tip+146 超出场景右缘 → mode=above、side=left、pointerSide=right；气泡右缘 = tip x，不超出场景框
+      - 指针资产：above/side=right 气泡使用 H01 指针、顶部边框；side=left 气泡使用 A01 镜像指针、底部边框
+      - 所有气泡矩形保证 left/top ≥ 场景框原点、right/bottom ≤ 场景框右下（411,165,1098.14,690.19）
+      - 移出 kiosk 后气泡隐藏
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - hover-state
+      - dom-text
+      - dom-geometry
+      - computed-style
+      - console
+
+  - id: PAM-POLL-001
+    phase: pre
+    requirement_ref: PAM-REQ-INTERACTION
+    title: 60s 轮询（测试参数 2s）
+    automation: cdp
+    preconditions:
+      - APP_API_MODE=mock
+      - ?pamPollMs=2000
+    steps:
+      - 打开首页并等待首次快照
+      - 等待 data-refresh-count >= 2
+    expected:
+      - 至少两次快照加载
+      - 页面不崩溃
+      - 无控制台错误
+    evidence:
+      - dom-attribute
+      - console
+  - id: PAM-API-001
+    phase: post
+    requirement_ref: PAM-REQ-API
+    title: 真实接口联调复核（机器断言）
+    automation: cdp
+    preconditions:
+      - 用户提供真实接口地址/鉴权/字段
+      - APP_API_MODE=http
+    steps:
+      - 切换 HTTP 适配器
+      - 打开首页
+      - 采集请求与响应
+      - 核对 DTO 映射与错误处理
+      - 触发接口失败并重试
+    expected:
+      - 请求状态与字段符合接口文档
+      - 内部模型与页面展示一致
+      - 接口失败可重试
+      - 网络、控制台与 DTO 断言全部机器执行，不使用人工确认作为通过依据
+    evidence:
+      - network
+      - dom-text
+      - screenshot
+      - console
+  - id: PAM-SC-HEADER-001
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 标题栏特殊组件整体、子层、资源与字体检查（机器 3%）
+    automation: cdp
+    special_component_id: header-bar-special
+    layer_ids:
+      - header-left-wing
+      - header-center-wing
+      - header-right-wing
+      - header-title
+      - header-logo
+      - header-clock
+    check_types:
+      - visual
+      - geometry
+      - computed-style
+      - resource
+      - font
+    design_asset_ids:
+      - cmp-header-bar
+      - sp-header-left-wing
+      - sp-header-center-wing
+      - sp-header-right-wing
+      - res-header-left-wing
+      - res-header-center-wing
+      - res-header-right-wing
+      - res-image-5
+      - font-open-sans
+      - font-chakra-petch
+      - font-misans
+      - font-alimama-shuheiti
+    preconditions:
+      - APP_API_MODE=mock
+      - 时钟冻结
+      - 1920×1080
+    steps:
+      - 截图标题栏
+      - 读取三段机翼/标题/logo/时钟 bounding box 与 computed style
+      - 检查资源 src 与固有尺寸
+      - 检查标题/时钟字体栈与字体加载状态
+    expected:
+      - 标题栏 1920×96
+      - 标题栏视觉差异 <3%
+      - 三段机翼按固有尺寸显示且无拉伸
+      - 标题字体栈命中 Alimama ShuHeiTi（已归档并真实加载，document.fonts.check=true）
+      - 时钟字体栈命中 Chakra Petch；Open Sans/Chakra Petch/MiSans/Alimama 加载成功
+      - logo 60.44×32 且引用归档资源
+      - 时钟区域可见
+      - 无临时 URL
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-geometry
+      - computed-style
+      - resource-map
+      - font-stacks
+      - console
+  - id: PAM-SC-SCENE-001
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 航站楼场景特殊组件整体、子层、资源与字体检查（机器 3%）
+    automation: cdp
+    special_component_id: terminal-scene-special
+    layer_ids:
+      - scene-backdrop
+      - island-base
+      - island-decor
+      - kiosk-normal
+      - kiosk-fault
+      - island-label
+    check_types:
+      - visual
+      - geometry
+      - computed-style
+      - resource
+      - font
+    design_asset_ids:
+      - design-baseline
+      - cmp-terminal-scene
+      - cmp-island-a
+      - cmp-island-j
+      - cmp-island-c
+      - cmp-island-h
+      - cmp-kiosk-normal
+      - cmp-kiosk-fault
+      - sp-scene-glow
+      - sp-island-base
+      - sp-island-decor
+      - res-scene-glow
+      - res-island-base
+      - res-island-decor
+      - res-kiosk-normal
+      - res-kiosk-fault
+      - font-open-sans
+    preconditions:
+      - APP_API_MODE=mock
+      - 固定数据
+      - 1920×1080
+    steps:
+      - 截图场景
+      - 读取场景/四岛/设备 bounding box
+      - 检查 40 台设备状态与资源 src
+      - 检查岛标签 2D transform、bbox、文本与字体栈
+      - 与设计预览整场景像素比对
+    expected:
+      - 场景 1098.14×690.19
+      - Mock 默认四岛位置与设计一致且数量/ID 来自数据
+      - 40 台设备按数据坐标排列且 A 岛第 10 台为故障红
+      - 岛底座 475.5×263.56 无拉伸
+      - 岛装饰与场景光晕引用归档资源
+      - 'A/J/C/H 标签可见、2D `rotate(-32.25deg)`、`transform-origin: 0 0`、computed matrix(0.845728,-0.533615,0.533615,0.845728, …)、字体栈命中 Open Sans'
+      - 标签 bbox = 设计原型 bbox + 设计预览校准 (-11.5,+2)（±0.5px）：A(749.09,529.95,51.91,49.55)、C(1093.42,748.19,50.84,48.88)、H(1377.08,588.01,53.45,50.52)、J(1029.72,378.95,44.63,44.96)
+      - 整场景总差 <3%；非文字/标签拆分仅用于诊断，不作为通过口径
+      - 无临时 URL
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-geometry
+      - computed-style
+      - resource-map
+      - font-stacks
+      - scene-diff
+      - console
+  - id: PAM-SC-GAUGE-001
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 3D 仪表特殊组件整体、子层、资源与字体检查（机器 3%）
+    automation: cdp
+    special_component_id: operation-gauge-special
+    layer_ids:
+      - gauge-glow
+      - gauge-rings
+      - gauge-union
+      - gauge-value
+    check_types:
+      - visual
+      - geometry
+      - computed-style
+      - resource
+      - font
+    design_asset_ids:
+      - cmp-operation-metrics
+      - sp-gauge-1
+      - sp-gauge-2
+      - sp-gauge-3
+      - res-gauge-ellipse-141
+      - res-gauge-ellipse-139
+      - res-gauge-ellipse-152
+      - res-gauge-ellipse-142
+      - res-gauge-ellipse-143
+      - res-gauge-union
+      - res-gauge-union-2
+      - font-chakra-petch
+      - font-open-sans
+    preconditions:
+      - APP_API_MODE=mock
+      - 固定数据
+      - 1920×1080
+    steps:
+      - 截图三台仪表
+      - 读取每台 125×111 容器、标题层/背景层与子层 bounding box
+      - 检查 6 个 SVG 资源与数值文本
+      - 检查数值字体栈与加载状态
+    expected:
+      - 三台仪表均为 2,120
+      - 仪表视觉差异 <3%
+      - 显式两层：背景层 125×111（6 个 SVG 子层，absolute，不影响标题层）；标题层相对仪表 18.5/8、89×51，value 相对 18.5/31、89×28，name 14/19 居中
+      - 底环回退设计原型：ring139 125×42.93/top68.06，ring142 94.05×28.83/top45.93，ring143 72.53×23.47/left26.2/top76.11；与设计原型 bbox 差 ≤0.5px
+      - 游标层/Union 与设计定位一致
+      - 6 个 SVG 引用归档资源且无临时 URL
+      - "数值 28px/700 #0AF0FF 且字体栈命中 Chakra Petch"
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-geometry
+      - computed-style
+      - resource-map
+      - font-stacks
+      - console
+  - id: PAM-SC-BUBBLE-001
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 设备气泡 hover 特殊组件整体、子层、资源与字体检查（机器 3%）
+    automation: cdp
+    special_component_id: device-bubble-special
+    layer_ids:
+      - bubble-pointer
+      - bubble-panel
+      - bubble-text
+    check_types:
+      - visual
+      - geometry
+      - computed-style
+      - resource
+      - font
+    design_asset_ids:
+      - cmp-bubble-h01
+      - cmp-bubble-a01
+      - sp-bubble-pointer-h01
+      - sp-bubble-pointer-a01
+      - res-bubble-pointer-h01
+      - res-bubble-pointer-a01
+      - font-chakra-petch
+      - font-open-sans
+    preconditions:
+      - APP_API_MODE=mock
+      - 固定数据
+      - 1920×1080
+      - hover 基线 hover-bubble-H01.png / hover-bubble-A01.png 已归档
+    steps:
+      - 确认默认无气泡
+      - hover kiosk-H01 后截图气泡，读取 bounding box、mode/side/pointerSide、边框与文本 computed style
+      - hover kiosk-A01 后重复
+      - hover H10，检查 tip 左侧形态（指针在右、底部边框、镜像指针资产）
+      - 检查指针 SVG 资源
+      - 检查编号/状态/设备状态文字字体栈
+      - 将 hover 气泡截图与 hover 基线同尺寸像素比对
+    expected:
+      - H01 按设备几何 1148.344,333.625、146×94；mode=above、side=right、pointerSide=left；panel 底 = kiosk 顶 y、tip x = kiosk.x+0.641w（指针尖端贴合顶面顶点）
+      - A01 525.203,270.688、145×94；mode=above、side=right、pointerSide=left；文本正向可读
+      - H10 tip+146 超出场景右缘，mode=above、side=left、pointerSide=right；气泡右缘 = tip x、底部边框、A01 镜像指针
+      - hover 气泡视觉差异 <3%（hover 基线由基线页同一算法/外观生成）
+      - 指针 SVG 22×94 无拉伸；above/side=right 使用 H01 指针、above/side=left 使用 A01 镜像指针
+      - 文本可读、颜色正确且字体栈命中 Chakra Petch / Open Sans
+      - 无临时 URL
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-geometry
+      - computed-style
+      - resource-map
+      - font-stacks
+      - console
+  - id: PAM-SC-DONUT-001
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 环形图卡特殊组件整体、子层、资源与字体检查（机器 3%）
+    automation: cdp
+    special_component_id: donut-card-special
+    layer_ids:
+      - donut-arcs
+      - donut-ticks
+      - donut-legend
+    check_types:
+      - visual
+      - geometry
+      - computed-style
+      - resource
+      - font
+    design_asset_ids:
+      - cmp-donut-card-single
+      - cmp-donut-card-multi
+      - sp-donut-ring-single
+      - res-donut-single
+      - res-donut-multi
+      - font-misans
+      - font-chakra-petch
+    preconditions:
+      - APP_API_MODE=mock
+      - 固定数据
+      - 1920×1080
+    steps:
+      - 截图两张环形图卡
+      - 读取卡片/环形图/图例行/图例数值 bounding box 与 ECharts canvas
+      - 检查图例文本、颜色、字体栈与右对齐
+    expected:
+      - 两张卡各 224×206 且背景 rgba(114,243,255,0.1)
+      - 环形图卡视觉差异 <3%
+      - 每卡 ECharts 环形图 95.59×89.26 且 1 个 canvas；chart 左缘 = card 左缘 + 4（设计原型）
+      - 环内 24 个浅青色径向刻度节点由 ECharts 系列绘制（radius [54%,69%]，canvas 刻度像素 >200），非 CSS 叠加
+      - 主环 radius [76%,93%]、startAngle 113、padAngle 2；四段颜色齐全并按 19/27/20/34 数据渲染；径向带宽约 7.5px
+      - 图例 row x = card 左 + 99.578、宽 120.4219（±1px）；名称文本固定 60px；数值自然宽 + text-align:right
+      - 四行数值右缘相等且 = card 右缘 - 4（±1px），无横向溢出；名称字体栈命中 MiSans，数值字体栈命中 Chakra Petch
+      - 无临时 URL
+      - 无控制台错误
+    evidence:
+      - screenshot
+      - dom-geometry
+      - computed-style
+      - chart-data
+      - font-stacks
+      - console
+  - id: PAM-FONT-001
+    phase: pre
+    requirement_ref: PAM-REQ-FONT
+    title: 字体归档、加载与回退机器检查
+    automation: cdp
+    design_asset_ids:
+      - font-open-sans
+      - font-chakra-petch
+      - font-misans
+      - font-alimama-shuheiti
+    preconditions:
+      - 字体已归档到 assets/resources/fonts
+      - APP_API_MODE=mock
+      - 1920×1080
+    steps:
+      - 打开首页并等待图表渲染
+      - 读取标题/时钟/仪表/岛标签/气泡/图例 computed font-family
+      - 读取 document.fonts 状态与已加载字体
+    expected:
+      - Open Sans / Chakra Petch / MiSans / Alimama ShuHeiTi 字体加载成功且 document.fonts.status=loaded
+      - 标题栈命中 Alimama ShuHeiTi 且 document.fonts.check 为 true
+      - 时钟/仪表/气泡数值栈命中 Chakra Petch，岛标签命中 Open Sans，图例名称命中 MiSans
+      - manifest 中 font-alimama-shuheiti 为 archived，文件存在
+      - 无控制台错误
+    evidence:
+      - font-stacks
+      - computed-style
+      - console
+  - id: PAM-BASE-001
+    phase: pre
+    requirement_ref: PAM-REQ-UI
+    title: 同渲染器设计基线归档与可复现性检查
+    automation: cdp
+    design_asset_ids:
+      - design-baseline
+    preconditions:
+      - 基线页与生成脚本已归档
+      - 1920×1080
+      - 本地字体已归档
+    steps:
+      - 读取基线 PNG 尺寸
+      - 校验基线页资源引用全部为本地归档
+      - 校验基线页仅含本地 ECharts 脚本，无远程 URL、动画与轮询
+      - 在 Chrome 渲染基线页并等待 window.__BASELINE_CHARTS_READY__，复核字体加载、图片 naturalWidth、11 个 canvas 与组件框
+    expected:
+      - design-baseline.png 为 1920×1080，默认不显示 H01/A01 气泡
+      - hover-bubble-H01.png 146×94（above 锚点 1148.356,333.64）、hover-bubble-A01.png 145×94（above 锚点 525.216,270.69）已归档
+      - 基线页资源引用本地归档，无临时/远程 URL
+      - 仅允许本地 ECharts 脚本（/node_modules/echarts/dist/echarts.min.js）；无动画、轮询与跨域请求
+      - 图表由 shared chart-spec.json 的 ECharts 规格渲染；11 个 canvas 与 11 个 chart 实例 ready
+      - 四类字体加载成功，所有图片 naturalWidth>0
+      - 组件框与 ui-spec 几何一致
+      - 基线页几何引用设计证据：gauge ring139 `left:0;right:0;top:61.32%;bottom:0`、ring142 `12.37%/41.38%/32.63%`、ring143 `20.97%/68.58%/10.27%`；岛标签 2D `rotate(-32.25deg)`、`transform-origin:0 0`，无 perspective/rotateX；gauge 标题层/背景层与气泡 side 标记存在
+      - 无控制台错误
+    evidence:
+      - baseline-source
+      - baseline-screenshot
+      - dom-geometry
+      - font-stacks
+      - console

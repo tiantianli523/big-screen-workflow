@@ -1,0 +1,80 @@
+.deviceCard {
+  position: relative;
+  width: 452px;
+  height: 125px;
+  flex: none;
+  background: rgba(70, 70, 70, 0.2);
+  border-top: 2px dashed rgba(114, 243, 255, 0.35);
+  border-bottom: 2px dashed rgba(114, 243, 255, 0.35);
+}
+
+.deviceCollapsed {
+  height: 40px;
+}
+
+.deviceHead {
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  right: 4px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.deviceTitleRow {
+  width: 294px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.deviceName {
+  color: #ffffff;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.deviceValue {
+  color: #0af0ff;
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 28px;
+  text-shadow: 0 0 6px rgba(252, 252, 252, 0.3);
+  white-space: nowrap;
+}
+
+.deviceCollapse {
+  height: 28px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  border: none !important;
+  background: transparent !important;
+  color: #0af0ff !important;
+  font-family: 'MiSans', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  box-shadow: none !important;
+  text-shadow: 0 0 6px rgba(252, 252, 252, 0.3);
+}
+
+.deviceCollapse:hover,
+.deviceCollapse:focus {
+  background: transparent !important;
+  color: #0af0ff !important;
+}
+
+.devicePlot {
+  position: absolute;
+  left: 4px;
+  top: 40px;
+  width: 442px;
+  height: 81px;
+}

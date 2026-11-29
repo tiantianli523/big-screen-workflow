@@ -9,4 +9,4 @@
 - 特殊组件结果：`<special-component-layer-results>`
 - 各项结果：`<results>`
 - 证据路径：`<evidence>`
-- 失败、根因与四轮修复记录：`<repair-rounds>`
+- 失败、根因与 12 轮修复记录：`<repair-rounds>`

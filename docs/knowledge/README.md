@@ -15,7 +15,7 @@
 
 ## 依赖手册（按锁定版本）
 
-- [Ant Design 4.12.3](dependencies/antd-4.12.md) — 关键词：antd、Button、Input、Modal、Tabs、Table、Tag、Select
+- [Ant Design 4.12.3](dependencies/antd-4.12.md) — 关键词：antd、Button、Input、Modal、Tabs、Table、Table rowKey、Tag、Select
 - [ECharts 5.6.0](dependencies/echarts-5.md) — 关键词：echarts、Pie、Bar、Line、Radar、Gauge、markLine、areaStyle
 - [Day.js 1.11.13](dependencies/dayjs.md) — 关键词：日期、格式化、dayjs
 - [Moment 2.30.1](dependencies/moment.md) — 关键词：antd 日期组件、moment 兼容
@@ -25,16 +25,16 @@
 
 ## 实践
 
-- [MasterGo 页面与组件拆解流程](practices/mastergo-design-analysis.md) — 关键词：MasterGo、组件拆解、特殊组件、本地归档、CDP 验收
-- [组件级关键 UI 信息固化](practices/component-level-ui-metrics.md) — 关键词：组件、尺寸、字体、间距、颜色、ui-tokens、metrics
-- [视觉验收基线口径](practices/visual-acceptance-baseline.md) — 关键词：视觉验收、合成背景、重叠层、分区拆分、渲染等待
+- [MasterGo 页面与组件拆解流程](practices/mastergo-design-analysis.md) — 关键词：MasterGo、组件拆解、特殊组件、本地归档、D2C 偏差、实例坐标、渐变方向、字体获取、CDP 验收
+- [组件级关键 UI 信息固化](practices/component-level-ui-metrics.md) — 关键词：组件、尺寸、字体、间距、颜色、ui-tokens、metrics、右对齐、标题层/背景层
+- [视觉验收基线口径](practices/visual-acceptance-baseline.md) — 关键词：视觉验收、同渲染器基线、基线漂移、合成背景、重叠层、分区拆分、资源断言、渲染等待
 - [展示 Mock 对齐设计](practices/display-mock-mirror-design.md) — 关键词：Mock、契约、设计值
-- [CSS Modules 与数据-视图分离](practices/css-modules-data-view.md) — 关键词：CSS Modules、hooks、数据视图分离、架构校验
+- [CSS Modules 与数据-视图分离](practices/css-modules-data-view.md) — 关键词：CSS Modules、hooks、数据视图分离、架构校验、类名冲突
 
 ## 踩坑
 
-- [设计字体缺失的验收边界](pitfalls/missing-design-fonts.md) — 关键词：字体、阻塞、确认门 1
-- [设计图层不能直接当实现](pitfalls/design-layer-replay.md) — 关键词：平铺、绝对定位、D2C、SVG 固有尺寸
+- [设计字体缺失的验收边界](pitfalls/missing-design-fonts.md) — 关键词：字体、阻塞、确认门 1、npm 字体、归档字体
+- [设计图层不能直接当实现](pitfalls/design-layer-replay.md) — 关键词：平铺、绝对定位、D2C、SVG 固有尺寸、background-image、渐变翻转
 - [画布文本截断](pitfalls/canvas-text-truncation.md) — 关键词：截断、ECharts、雷达标签、截图核对
 - [切换态组件必须逐项核对](pitfalls/switched-state-fidelity.md) — 关键词：切换态、组件子树、Tabs、行数、Tag
 

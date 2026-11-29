@@ -24,4 +24,17 @@ description: 从 MasterGo MCP 的页面和图层数据生成可追溯的 ui-spec
 10. 关键截图、资源、清单引用或特殊组件卡片不完整时，对应组件不得标记拆解完成，也不得进入编码。无法证明的交互交给 grill-me。
 11. 后续详细设计、编码、验收和校准只读取本地归档，不重复调用 MasterGo 拉取同一资料。本地资料缺失或损坏时报告阻塞，不静默重新拉取；只有用户明确要求刷新或重新提取时才再次访问，并记录原因和范围。
 12. 生产资源可从归档复制到 `src/assets/` 并保留路径映射，不使用临时 URL。校验 `npm run validate:docs`（含组件级关键 UI 信息完整性）；需要兜底核对设计实测值时，按当前需求补充实测比对脚本并与 `ui-tokens.yaml` 比对。展示变更供用户确认。
-13. 组件或整页视觉差异达到 10% 时，执行 [高差异 UI 专项校准流程](../cdp-acceptance/visual-calibration.md)；复杂组件使用唯一校准表并拆到子层，需求冲突先交给 grill-me。
+13. 组件或整页视觉差异达到 3% 时，执行 [高差异 UI 专项校准流程](../cdp-acceptance/visual-calibration.md)；复杂组件使用唯一校准表并拆到子层，需求冲突先交给 grill-me。项目可进一步配置为将所有视觉差异纳入专项校准。
+
+## D2C 导出的已知偏差与强制核对（2026-11-29 晋升）
+
+以下偏差在 `pam-self-service-screen` 实测确认；提取和实现时逐项核对，禁止按导出 HTML 字面直接落地。
+
+1. **实例坐标可能缺失**：D2C 的 `ui-component` 实例可能只有 name/props 与宽高，没有 left/top。用 1x 预览中的稳定特征（如设备状态灯连通区域）反推实例左上角，按父组几何换算，记录方法与不确定度（来源 EC-PAM-001）。
+2. **导出 HTML 与预览几何不一致**：flex/overflow 盒高与外框可能与 MasterGo 预览不同（如 donut 卡 180 vs 206、趋势卡 136/145 vs 132/141）。外框以预览实测为准，内部字体/颜色/间距以 DSL 为准，并在基线 README 记录取舍（EC-PAM-011）。
+3. **`background-image` 是渲染提示**：D2C 给 `<img>` 的 `background-image` 常是填充/遮罩提示；归档 SVG 已含 `fill`/`linearGradient` 时再叠 CSS 背景会把细线画成粗色条。每层只保留一种填充来源，并读取 computed `background-image` 核对（EC-PAM-012/015）。
+4. **渐变方向可能被翻转**：形状带 `transform="matrix(-1,0,0,-1,…)"` 时，objectBoundingBox 渐变随形状翻转；D2C 的 `linear-gradient(180deg, …)` 声明方向不等于渲染方向。必须对设计预览在形状顶部/底部采样像素确认方向，再写 ECharts/Canvas stops；同页不同图表可能混用约定，逐图核实（EC-PAM-016）。
+5. **字体获取**：设计字体不在设计文件/团队库时先检索 npm（如 Alimama ShuHeiTi = `@fontpkg/alimama-shu-hei-ti`），归档真实字体并 `@font-face`；不得用近似字体或伪造文件；无法取得时记录 fallback/阻塞（EC-PAM-013/003）。
+6. **资源获取**：MCP 文本结果可能只给临时 Artifact、不含 assetManifest/SVG；可从本地 MasterGo 服务的 `getSelectionNode` 取 `assetManifest/svg/image`，按 `logicalPath` 归档（EC-PAM-002）。
+7. **层叠顺序**：页面底色层按 DSL z-index（如 z2）还原；标题/图例装饰只保留归档 SVG 一种填充来源（EC-PAM-012）。
+8. **基线口径**：视觉基线必须是同渲染器设计基线（本地归档 HTML/DSL + 字体在同一 Chrome 渲染）；基线几何/样式变更必须引用设计证据（设计原型 computed bbox 或预览像素测量），禁止把实现新值复制进基线维持 0%（EC-PAM-010/017，详见 [visual-calibration §3.3](../cdp-acceptance/visual-calibration.md)）。

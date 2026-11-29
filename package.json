@@ -17,6 +17,8 @@
     "validate:skills": "tsx scripts/validate-skills.ts",
     "test:acceptance:pre": "cross-env ACCEPTANCE_PHASE=pre REQUIREMENT_ID=demo NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost playwright test",
     "test:acceptance:post": "cross-env ACCEPTANCE_PHASE=post REQUIREMENT_ID=demo NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost playwright test",
+    "test:acceptance:pam:pre": "cross-env ACCEPTANCE_PHASE=pre REQUIREMENT_ID=pam-self-service-screen NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost playwright test tests/acceptance/pam-self-service-screen.pre.spec.ts",
+    "test:acceptance:pam:post": "cross-env ACCEPTANCE_PHASE=post REQUIREMENT_ID=pam-self-service-screen NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost playwright test tests/acceptance/pam-self-service-screen.post.spec.ts",
     "verify": "npm run validate:docs && npm run validate:skills && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

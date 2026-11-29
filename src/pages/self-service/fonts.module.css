@@ -1,0 +1,60 @@
+@import '../../assets/self-service/fonts/misans/MiSans-Regular.min.css';
+@import '../../assets/self-service/fonts/misans/MiSans-Medium.min.css';
+@import '../../assets/self-service/fonts/misans/MiSans-Semibold.min.css';
+@import '../../assets/self-service/fonts/misans/MiSans-Bold.min.css';
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/self-service/fonts/open-sans-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../assets/self-service/fonts/open-sans-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../assets/self-service/fonts/open-sans-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/self-service/fonts/chakra-petch-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../assets/self-service/fonts/chakra-petch-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../assets/self-service/fonts/chakra-petch-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alimama ShuHeiTi';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../assets/self-service/fonts/alimama-shuheiti-bold.woff2') format('woff2');
+}

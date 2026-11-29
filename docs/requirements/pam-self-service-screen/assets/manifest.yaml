@@ -1,0 +1,588 @@
+schema_version: 1
+requirement_id: pam-self-service-screen
+assets:
+  - id: design-baseline
+    kind: baseline
+    status: archived
+    source_layer_id: 0:213011
+    name: 同渲染器设计基线
+    path: assets/baseline/design-baseline.png
+    note: 由本地归档 MasterGo HTML/DSL、资源、字体与共享 src/pages/self-service/charts/chart-spec.json 在同一 Chrome 1920×1080 渲染；图表层为 ECharts 设计规格基线（用户 2026-11-29 确认取舍），11 canvas；生成脚本 scripts/build-design-baseline.mjs 与 scripts/generate-design-baseline.mjs；SHA-256 3c4b5cdc1b44a38a3dd4510d9817b4b822dfed33e2809292fdeb4409959ad262。
+  - id: page-overview
+    kind: page-preview
+    status: archived
+    source_layer_id: 0:213011
+    name: XXX大屏整页截图
+    path: assets/previews/page/page-overview.png
+  - id: cmp-header-bar
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213332
+    name: 标题栏
+    path: assets/previews/components/header-bar.png
+    component_id: header-bar
+  - id: cmp-filter-bar
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213433
+    name: 顶部筛选
+    path: assets/previews/components/filter-bar.png
+    component_id: filter-bar
+  - id: cmp-left-panel
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213551
+    name: 业务操作数据面板
+    path: assets/previews/components/left-panel.png
+    component_id: left-panel
+  - id: cmp-operation-metrics
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213555
+    name: 三项操作指标
+    path: assets/previews/components/operation-metrics.png
+    component_id: operation-metrics
+  - id: cmp-terminal-scene
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213190
+    name: 航站楼场景
+    path: assets/previews/components/terminal-scene.png
+    component_id: terminal-scene
+  - id: cmp-island-a
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213191
+    name: A岛
+    path: assets/previews/components/island-a.png
+    component_id: island
+  - id: cmp-island-j
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213217
+    name: J岛
+    path: assets/previews/components/island-j.png
+    component_id: island
+  - id: cmp-island-c
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213243
+    name: C岛
+    path: assets/previews/components/island-c.png
+    component_id: island
+  - id: cmp-island-h
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213269
+    name: H岛
+    path: assets/previews/components/island-h.png
+    component_id: island
+  - id: cmp-bottom-table
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213299
+    name: 柜台业务数据列表
+    path: assets/previews/components/bottom-table.png
+    component_id: bottom-table
+  - id: cmp-right-online-users
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:216166
+    name: 实时在线用户
+    path: assets/previews/components/right-online-users.png
+    component_id: right-online-users
+  - id: cmp-right-device-panel
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:214810
+    name: 设备数据面板
+    path: assets/previews/components/right-device-panel.png
+    component_id: right-device-panel
+  - id: cmp-bubble-h01
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213485
+    name: H01 气泡
+    path: assets/previews/components/bubble-h01.png
+    component_id: bubble
+  - id: cmp-bubble-a01
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213518
+    name: A01 气泡
+    path: assets/previews/components/bubble-a01.png
+    component_id: bubble
+  - id: cmp-kiosk-normal
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213197
+    name: 值机系统 正常
+    path: assets/previews/components/kiosk-normal.png
+    component_id: kiosk
+  - id: cmp-kiosk-fault
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213206
+    name: 值机系统 故障
+    path: assets/previews/components/kiosk-fault.png
+    component_id: kiosk
+  - id: cmp-table-header
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213303
+    name: 表格表头
+    path: assets/previews/components/table-header.png
+    component_id: table-header
+  - id: cmp-table-row
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213307
+    name: 表格数据行
+    path: assets/previews/components/table-row.png
+    component_id: table-row
+  - id: cmp-search-line
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213469
+    name: 搜索图标
+    path: assets/previews/components/search-line.png
+    component_id: search-line
+  - id: cmp-select
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213773
+    name: 值机下拉
+    path: assets/previews/components/select.png
+    component_id: select
+  - id: cmp-donut-card-single
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213790
+    name: 单人值机环形图卡
+    path: assets/previews/components/donut-card-single.png
+    component_id: donut-cards
+  - id: cmp-donut-card-multi
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:213903
+    name: 多人值机环形图卡
+    path: assets/previews/components/donut-card-multi.png
+    component_id: donut-cards
+  - id: cmp-chart-checkin
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:214017
+    name: 值机数据趋势
+    path: assets/previews/components/chart-checkin.png
+    component_id: trend-chart-checkin
+  - id: cmp-chart-boarding
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:214349
+    name: 登机数据趋势
+    path: assets/previews/components/chart-boarding.png
+    component_id: trend-chart-boarding
+  - id: cmp-chart-flight-control
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:214570
+    name: 航班控制趋势
+    path: assets/previews/components/chart-flight-control.png
+    component_id: trend-chart-flight-control
+  - id: cmp-device-chart-boarding-pass
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:214814
+    name: 登机牌打印数趋势
+    path: assets/previews/components/device-chart-boarding-pass.png
+    component_id: device-chart
+  - id: cmp-device-chart-bag-tag
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:215042
+    name: 行李条打印数趋势
+    path: assets/previews/components/device-chart-bag-tag.png
+    component_id: device-chart
+  - id: cmp-device-chart-id-card
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:215263
+    name: 身份证阅读器次数趋势
+    path: assets/previews/components/device-chart-id-card.png
+    component_id: device-chart
+  - id: cmp-device-chart-passport
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:215484
+    name: 护照阅读器次数趋势
+    path: assets/previews/components/device-chart-passport.png
+    component_id: device-chart
+  - id: cmp-device-chart-face
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:215705
+    name: 人脸识别次数趋势
+    path: assets/previews/components/device-chart-face.png
+    component_id: device-chart
+  - id: cmp-device-chart-barcode
+    kind: component-preview
+    status: archived
+    source_layer_id: 0:215926
+    name: 条形码阅读器次数趋势
+    path: assets/previews/components/device-chart-barcode.png
+    component_id: device-chart
+  - id: sp-scene-glow
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213015
+    name: 场景光晕装饰
+    path: assets/previews/special/scene-glow.png
+    special_component_id: terminal-scene-special
+    sublayer_id: scene-backdrop
+  - id: sp-page-base-image
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213295
+    name: 页面底色渲染图
+    path: assets/previews/special/page-base-image.png
+  - id: sp-header-left-wing
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213333
+    name: 标题栏左机翼
+    path: assets/previews/special/header-left-wing.png
+    special_component_id: header-bar-special
+    sublayer_id: header-left-wing
+  - id: sp-header-center-wing
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213357
+    name: 标题栏中间机翼
+    path: assets/previews/special/header-center-wing.png
+    special_component_id: header-bar-special
+    sublayer_id: header-center-wing
+  - id: sp-header-right-wing
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213345
+    name: 标题栏右机翼
+    path: assets/previews/special/header-right-wing.png
+    special_component_id: header-bar-special
+    sublayer_id: header-right-wing
+  - id: sp-table-title-decoration
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213313
+    name: 表格标题装饰
+    path: assets/previews/special/table-title-decoration.png
+  - id: sp-gauge-1
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213556
+    name: 值机 3D 仪表
+    path: assets/previews/special/gauge-1.png
+    special_component_id: operation-gauge-special
+  - id: sp-gauge-2
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213628
+    name: 登机 3D 仪表
+    path: assets/previews/special/gauge-2.png
+    special_component_id: operation-gauge-special
+  - id: sp-gauge-3
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213700
+    name: 航班控制 3D 仪表
+    path: assets/previews/special/gauge-3.png
+    special_component_id: operation-gauge-special
+  - id: sp-donut-ring-single
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213807
+    name: 单人值机环形图
+    path: assets/previews/special/donut-ring-single.png
+    special_component_id: donut-card-special
+    sublayer_id: donut-arcs
+  - id: sp-island-base
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213192
+    name: 岛底座
+    path: assets/previews/special/island-base.png
+    special_component_id: terminal-scene-special
+    sublayer_id: island-base
+  - id: sp-island-decor
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213207
+    name: 岛装饰
+    path: assets/previews/special/island-decor.png
+    special_component_id: terminal-scene-special
+    sublayer_id: island-decor
+  - id: sp-bubble-pointer-h01
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213487
+    name: H01 气泡指针
+    path: assets/previews/special/bubble-pointer-h01.png
+    special_component_id: device-bubble-special
+    sublayer_id: bubble-pointer
+  - id: sp-bubble-pointer-a01
+    kind: special-preview
+    status: archived
+    source_layer_id: 0:213520
+    name: A01 气泡指针
+    path: assets/previews/special/bubble-pointer-a01.png
+    special_component_id: device-bubble-special
+    sublayer_id: bubble-pointer
+  - id: res-header-center-wing
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213357
+    name: 中间机翼
+    path: assets/resources/icons/header-center-wing.svg
+  - id: res-bubble-pointer-a01
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213520
+    name: A01 气泡指针
+    path: assets/resources/icons/bubble-pointer-a01.svg
+  - id: res-scene-glow
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213015
+    name: 场景光晕
+    path: assets/resources/icons/scene-glow.svg
+  - id: res-table-title-vector-26
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213320
+    name: 表格标题装饰 26
+    path: assets/resources/icons/table-title-vector-26.svg
+  - id: res-donut-multi
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213920
+    name: 多人值机环形图
+    path: assets/resources/icons/donut-multi.svg
+  - id: res-gauge-ellipse-143
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213569
+    name: 仪表椭圆 143
+    path: assets/resources/icons/gauge-ellipse-143.svg
+  - id: res-table-title-vector-22
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213314
+    name: 表格标题装饰 22
+    path: assets/resources/icons/table-title-vector-22.svg
+  - id: res-bubble-line
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213502
+    name: 气泡横线
+    path: assets/resources/icons/bubble-line.svg
+  - id: res-gauge-ellipse-152
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213560
+    name: 仪表椭圆 152
+    path: assets/resources/icons/gauge-ellipse-152.svg
+  - id: res-table-title-vector-25
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213329
+    name: 表格标题装饰 25
+    path: assets/resources/icons/table-title-vector-25.svg
+  - id: res-section-title-vector-22
+    kind: decoration
+    status: archived
+    source_layer_id: 0:214792
+    name: 区块标题装饰 22
+    path: assets/resources/icons/section-title-vector-22.svg
+  - id: res-gauge-union
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213574
+    name: 仪表 Union
+    path: assets/resources/icons/gauge-union.svg
+  - id: res-header-right-wing
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213345
+    name: 右机翼
+    path: assets/resources/icons/header-right-wing.svg
+  - id: res-header-divider
+    kind: icon
+    status: archived
+    source_layer_id: 0:213397
+    name: 标题栏分隔线
+    path: assets/resources/icons/header-divider.svg
+  - id: res-table-title-vector-23
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213317
+    name: 表格标题装饰 23
+    path: assets/resources/icons/table-title-vector-23.svg
+  - id: res-chart-bar
+    kind: decoration
+    status: archived
+    source_layer_id: 0:214181
+    name: 柱状图设计参考
+    path: assets/resources/icons/chart-bar.svg
+  - id: res-island-base
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213192
+    name: 岛底座
+    path: assets/resources/icons/island-base.svg
+  - id: res-island-decor
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213207
+    name: 岛装饰
+    path: assets/resources/icons/island-decor.svg
+  - id: res-section-title-vector-225
+    kind: decoration
+    status: archived
+    source_layer_id: 0:216177
+    name: 在线用户装饰 225
+    path: assets/resources/icons/section-title-vector-225.svg
+  - id: res-gauge-ellipse-142
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213566
+    name: 仪表椭圆 142
+    path: assets/resources/icons/gauge-ellipse-142.svg
+  - id: res-header-clock-icon
+    kind: icon
+    status: archived
+    source_layer_id: 0:213403
+    name: 时钟图标
+    path: assets/resources/icons/header-clock-icon.svg
+  - id: res-chart-bar-gradient
+    kind: decoration
+    status: archived
+    source_layer_id: 0:214342
+    name: 柱状渐变参考
+    path: assets/resources/icons/chart-bar-gradient.svg
+  - id: res-donut-single
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213807
+    name: 单人值机环形图
+    path: assets/resources/icons/donut-single.svg
+  - id: res-gauge-union-2
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213646
+    name: 仪表 Union 2
+    path: assets/resources/icons/gauge-union-2.svg
+  - id: res-bubble-pointer-h01
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213487
+    name: H01 气泡指针
+    path: assets/resources/icons/bubble-pointer-h01.svg
+  - id: res-gauge-ellipse-139
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213563
+    name: 仪表椭圆 139
+    path: assets/resources/icons/gauge-ellipse-139.svg
+  - id: res-section-title-vector-226
+    kind: decoration
+    status: archived
+    source_layer_id: 0:216174
+    name: 在线用户装饰 226
+    path: assets/resources/icons/section-title-vector-226.svg
+  - id: res-online-vector
+    kind: decoration
+    status: archived
+    source_layer_id: 0:216169
+    name: 在线用户装饰底座
+    path: assets/resources/icons/online-vector.svg
+  - id: res-chart-bar-gradient-2
+    kind: decoration
+    status: archived
+    source_layer_id: 0:214342
+    name: 柱状渐变参考 2
+    path: assets/resources/icons/chart-bar-gradient-2.svg
+  - id: res-gauge-ellipse-141
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213557
+    name: 仪表椭圆 141
+    path: assets/resources/icons/gauge-ellipse-141.svg
+  - id: res-header-left-wing
+    kind: decoration
+    status: archived
+    source_layer_id: 0:213333
+    name: 左机翼
+    path: assets/resources/icons/header-left-wing.svg
+  - id: res-page-base
+    kind: background
+    status: archived
+    source_layer_id: 0:213295
+    name: 页面底色 SVG
+    path: assets/resources/backgrounds/page-base.svg
+  - id: res-image-5
+    kind: icon
+    status: archived
+    source_layer_id: 0:213418
+    name: TravelSky logo
+    path: assets/resources/icons/image-5.png
+  - id: res-kiosk-normal
+    kind: icon
+    status: archived
+    source_layer_id: 0:213197
+    name: 值机系统正常态
+    path: assets/resources/icons/kiosk-normal.png
+  - id: res-kiosk-fault
+    kind: icon
+    status: archived
+    source_layer_id: 0:213206
+    name: 值机系统故障态
+    path: assets/resources/icons/kiosk-fault.png
+  - id: font-open-sans
+    kind: font
+    status: archived
+    source_layer_id: unknown
+    name: Open Sans
+    path: assets/resources/fonts/open-sans/open-sans-400.woff2
+    license: OFL-1.1
+    package: "@fontsource/open-sans@5.3.0"
+    files: assets/resources/fonts/open-sans/
+    note: 归档 400/600/700 woff2 与 LICENSE；页面通过 src/assets/self-service/fonts 接入。
+  - id: font-chakra-petch
+    kind: font
+    status: archived
+    source_layer_id: unknown
+    name: Chakra Petch
+    path: assets/resources/fonts/chakra-petch/chakra-petch-400.woff2
+    license: OFL-1.1
+    package: "@fontsource/chakra-petch@5.3.0"
+    files: assets/resources/fonts/chakra-petch/
+    note: 归档 400/600/700 woff2 与 LICENSE；页面通过 src/assets/self-service/fonts 接入。
+  - id: font-misans
+    kind: font
+    status: archived
+    source_layer_id: unknown
+    name: MiSans
+    path: assets/resources/fonts/misans/MiSans-Regular.min.css
+    license: Apache-2.0
+    package: "misans@5.0.0"
+    files: assets/resources/fonts/misans/
+    note: 归档 Regular/Medium/Semibold/Bold CSS 与 CJK 子集 woff2 及 LICENSE；页面通过 src/assets/self-service/fonts 接入。
+  - id: font-alimama-shuheiti
+    kind: font
+    status: archived
+    source_layer_id: unknown
+    name: Alimama ShuHeiTi
+    path: assets/resources/fonts/alimama-shuheiti-bold.woff2
+    license: 阿里巴巴设计，免费商用（字体文件版权归阿里巴巴（中国）有限公司）
+    package: "@fontpkg/alimama-shu-hei-ti@1.0.5"
+    files: assets/resources/fonts/alimama-shuheiti-bold.woff2
+    note: 2026-11-29 从 npm 获取并归档 Bold woff2（设计标题字重）；README 一并归档；页面通过 src/assets/self-service/fonts 接入。

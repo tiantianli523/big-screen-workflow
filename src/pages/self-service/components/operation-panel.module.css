@@ -1,0 +1,185 @@
+.opPanel {
+  position: absolute;
+  left: 25px;
+  top: 114px;
+  width: 456px;
+  height: 946px;
+  z-index: 8;
+}
+
+.opContent {
+  position: absolute;
+  left: 2px;
+  top: 42px;
+  width: 452px;
+  height: 904px;
+}
+
+.opMetricsRow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 446px;
+  height: 143px;
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+.opGaugeSlot {
+  position: absolute;
+  top: 16px;
+  width: 125px;
+  height: 111px;
+}
+
+.opGaugeSlot:nth-child(1) {
+  left: 0;
+}
+
+.opGaugeSlot:nth-child(2) {
+  left: 161px;
+}
+
+.opGaugeSlot:nth-child(3) {
+  left: 321px;
+}
+
+.opCheckinSelect {
+  position: absolute;
+  left: 0;
+  top: 169.5px;
+  width: 140px;
+  height: 40px;
+}
+
+.opCheckinSelect :global(.ant-select-selector) {
+  height: 40px !important;
+  padding: 0 !important;
+  background: rgba(35, 99, 228, 0.3) !important;
+  border: 1px solid rgba(114, 243, 255, 0.5) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+
+.opCheckinSelect :global(.ant-select-selection-item),
+.opCheckinSelect :global(.ant-select-selection-placeholder) {
+  position: absolute;
+  top: 10px;
+  right: auto;
+  left: 12px;
+  transform: none;
+  padding: 0;
+  color: #ffffff !important;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px !important;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.opCheckinSelect :global(.ant-select-arrow) {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fcfcfc;
+  font-size: 0;
+  line-height: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.opSelectTriangle {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #fcfcfc;
+}
+
+.opDonutRow {
+  position: absolute;
+  left: 0;
+  top: 225.5px;
+  width: 452px;
+  height: 206px;
+  display: flex;
+  gap: 4px;
+}
+
+.opChartCard {
+  position: absolute;
+  left: 0;
+  width: 452px;
+  background: rgba(70, 70, 70, 0.2);
+  border-top: 2px dashed #72f3ff;
+  border-bottom: 2px dashed #72f3ff;
+}
+
+.opChartCheckin {
+  top: 458px;
+  height: 132px;
+}
+
+.opChartBoarding {
+  top: 606px;
+  height: 141px;
+}
+
+.opChartFlightControl {
+  top: 763px;
+  height: 141px;
+}
+
+.opChartHead {
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 4;
+}
+
+.opChartTitle {
+  color: #ffffff;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.opLegend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.opLegendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  font-family: 'MiSans', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.opLegendDot {
+  width: 6px;
+  height: 6px;
+  display: block;
+  flex: none;
+  background: var(--legend-color);
+}

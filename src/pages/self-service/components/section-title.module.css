@@ -1,0 +1,83 @@
+.sectionTitle,
+.sectionTitleTable,
+.sectionTitleOnline {
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionTitle {
+  width: 456px;
+  height: 33.75px;
+}
+
+.sectionTitleTable {
+  width: 924px;
+  height: 29px;
+}
+
+.sectionTitleOnline {
+  width: 456px;
+  height: 30px;
+}
+
+.sectionTitleVector22,
+.sectionTitleVector25,
+.sectionTitleVector23,
+.sectionTitleVector26 {
+  position: absolute;
+  display: block;
+}
+
+.sectionTitleVector22 {
+  left: 2.5px;
+  top: 14.5px;
+  width: 453.5px;
+  height: 12.5px;
+}
+
+.sectionTitleTable .sectionTitleVector22 {
+  width: 921px;
+}
+
+.sectionTitleVector25 {
+  left: 417px;
+  top: 5px;
+  width: 38px;
+  height: 13px;
+}
+
+.sectionTitleTable .sectionTitleVector25 {
+  left: auto;
+  right: 0;
+}
+
+.sectionTitleVector23 {
+  left: 2px;
+  top: 13px;
+  width: 22px;
+  height: 14px;
+}
+
+.sectionTitleVector26 {
+  left: 25.42px;
+  top: 27px;
+  width: 4.08px;
+  height: 1px;
+}
+
+.sectionTitleText {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  z-index: 4;
+  font-family: 'MiSans', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  background-image: linear-gradient(180deg, #ffffff 0%, #73bcff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}

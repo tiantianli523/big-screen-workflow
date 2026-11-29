@@ -1,0 +1,107 @@
+.gaugeRoot {
+  position: relative;
+  width: 125px;
+  height: 111px;
+  flex: none;
+}
+
+.gaugeRoot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 背景层：绝对定位的 125×111 装饰盒，内部 6 层百分比定位；不参与标题层布局。 */
+.gaugeBackgroundLayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gaugeGlow141,
+.gaugeRing152,
+.gaugeRing139,
+.gaugeRing142,
+.gaugeRing143,
+.gaugeUnion {
+  position: absolute;
+}
+
+.gaugeGlow141 {
+  left: 6.99%;
+  right: 6.45%;
+  top: 9.95%;
+  bottom: 10.27%;
+}
+
+.gaugeRing152 {
+  left: 20.43%;
+  right: 20.47%;
+  top: 19.63%;
+  bottom: 27.18%;
+}
+
+/* R12 回退到设计原型几何（设计 DSL：Ellipse139 left/right 0、top 61.32%、bottom 0；
+ * Ellipse142 left/right 12.37%、top 41.38%、bottom 32.63%；
+ * Ellipse143 left/right 20.97%、top 68.58%、bottom 10.27%）。 */
+.gaugeRing139 {
+  left: 0;
+  right: 0;
+  top: 61.32%;
+  bottom: 0;
+}
+
+.gaugeRing142 {
+  left: 12.37%;
+  right: 12.37%;
+  top: 41.38%;
+  bottom: 32.63%;
+}
+
+.gaugeRing143 {
+  left: 20.97%;
+  right: 20.97%;
+  top: 68.58%;
+  bottom: 10.27%;
+}
+
+.gaugeUnion {
+  left: 3.36px;
+  top: 55.25px;
+  width: 118.42px;
+  height: 32.83px;
+}
+
+/* 标题层：设计原型 tittle div（18.5,8,89×51），名称/数值垂直排列。 */
+.gaugeTitleLayer {
+  position: absolute;
+  left: 18.5px;
+  top: 8px;
+  width: 89px;
+  height: 51px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.gaugeName {
+  color: #ffffff;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 19px;
+  text-align: center;
+}
+
+.gaugeValue {
+  width: 100%;
+  color: #0af0ff;
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+  text-shadow: 0 0 6px rgba(252, 252, 252, 0.3);
+}

@@ -1,0 +1,1760 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "requirement": "pam-self-service-screen",
+    "decision": "User 2026-11-29 confirmed pure ECharts visible charts. The chart visual baseline is an ECharts render built from this design-geometry/color/data spec (chart-layer baseline independence is intentionally reduced).",
+    "plot": {
+      "left": 4,
+      "trendTop": 45,
+      "deviceTop": 40,
+      "width": 442,
+      "height": 81,
+      "grid": {
+        "left": 21.75,
+        "top": 8,
+        "width": 420.25,
+        "height": 59.27
+      }
+    },
+    "donut": {
+      "width": 95.59,
+      "height": 89.26
+    },
+    "designData": {
+      "checkinSingle": 44,
+      "checkinMulti": 79,
+      "boarding": [
+        80,
+        21,
+        26,
+        70,
+        83,
+        66,
+        43,
+        36,
+        22,
+        53,
+        80,
+        21,
+        26,
+        70,
+        83,
+        66,
+        43,
+        36,
+        36,
+        21,
+        21,
+        66,
+        43,
+        36
+      ],
+      "device": [
+        95,
+        36,
+        41,
+        85,
+        98,
+        81,
+        58,
+        51,
+        38,
+        68,
+        95,
+        36,
+        41,
+        85,
+        98,
+        81,
+        58,
+        51,
+        51,
+        36,
+        36,
+        81,
+        58,
+        51
+      ],
+      "donutPercent": [
+        19,
+        27,
+        20,
+        34
+      ]
+    }
+  },
+  "chartOptions": {
+    "trend-checkin": {
+      "animation": false,
+      "backgroundColor": "transparent",
+      "textStyle": {
+        "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif"
+      },
+      "grid": {
+        "left": 21.75,
+        "top": 8,
+        "width": 420.25,
+        "height": 59.27,
+        "containLabel": false
+      },
+      "tooltip": {
+        "trigger": "axis",
+        "className": "pam-chart-tooltip",
+        "backgroundColor": "rgba(0, 22, 95, 0.92)",
+        "borderColor": "#72F3FF",
+        "borderWidth": 1,
+        "padding": [
+          6,
+          8
+        ],
+        "textStyle": {
+          "color": "#FFFFFF",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 12
+        },
+        "axisPointer": {
+          "type": "shadow",
+          "shadowStyle": {
+            "color": "rgba(114, 243, 255, 0.10)"
+          }
+        }
+      },
+      "xAxis": {
+        "type": "category",
+        "boundaryGap": true,
+        "data": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "show": false
+        }
+      },
+      "yAxis": {
+        "type": "value",
+        "min": 0,
+        "max": 100,
+        "interval": 25,
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "rgba(255, 255, 255, 0.5)",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 10,
+          "margin": 4
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#465A64",
+            "width": 0.5
+          }
+        }
+      },
+      "graphic": [
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "00:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 15.82
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "02:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 49.67
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "04:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 83.52
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "06:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 117.37
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "08:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 151.22
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "10:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 185.07
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "12:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 218.92
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "14:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 252.77
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "16:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 286.62
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "18:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 320.47
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "20:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 354.32
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "22:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 388.17
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "24:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "right",
+            "textVerticalAlign": "bottom"
+          },
+          "right": 0
+        }
+      ],
+      "series": [
+        {
+          "type": "bar",
+          "name": "单人",
+          "barWidth": 3,
+          "barGap": 2,
+          "data": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ],
+          "itemStyle": {
+            "borderRadius": [
+              1.5,
+              1.5,
+              0,
+              0
+            ],
+            "color": {
+              "type": "linear",
+              "x": 0,
+              "y": 0,
+              "x2": 0,
+              "y2": 1,
+              "colorStops": [
+                {
+                  "offset": 0,
+                  "color": "#72F3FF"
+                },
+                {
+                  "offset": 1,
+                  "color": "#A1F6FF"
+                }
+              ]
+            }
+          },
+          "emphasis": {
+            "itemStyle": {
+              "color": {
+                "type": "linear",
+                "x": 0,
+                "y": 0,
+                "x2": 0,
+                "y2": 1,
+                "colorStops": [
+                  {
+                    "offset": 0,
+                    "color": "#72F3FF"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#A1F6FF"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "bar",
+          "name": "多人",
+          "barWidth": 3,
+          "barGap": 2,
+          "data": [
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79
+          ],
+          "itemStyle": {
+            "borderRadius": [
+              1.5,
+              1.5,
+              0,
+              0
+            ],
+            "color": {
+              "type": "linear",
+              "x": 0,
+              "y": 0,
+              "x2": 0,
+              "y2": 1,
+              "colorStops": [
+                {
+                  "offset": 0,
+                  "color": "#2363E4"
+                },
+                {
+                  "offset": 1,
+                  "color": "#1890FF"
+                }
+              ]
+            }
+          },
+          "emphasis": {
+            "itemStyle": {
+              "color": {
+                "type": "linear",
+                "x": 0,
+                "y": 0,
+                "x2": 0,
+                "y2": 1,
+                "colorStops": [
+                  {
+                    "offset": 0,
+                    "color": "#2363E4"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#1890FF"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trend-boarding": {
+      "animation": false,
+      "backgroundColor": "transparent",
+      "textStyle": {
+        "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif"
+      },
+      "grid": {
+        "left": 21.75,
+        "top": 8,
+        "width": 420.25,
+        "height": 59.27,
+        "containLabel": false
+      },
+      "tooltip": {
+        "trigger": "axis",
+        "className": "pam-chart-tooltip",
+        "backgroundColor": "rgba(0, 22, 95, 0.92)",
+        "borderColor": "#72F3FF",
+        "borderWidth": 1,
+        "padding": [
+          6,
+          8
+        ],
+        "textStyle": {
+          "color": "#FFFFFF",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 12
+        },
+        "axisPointer": {
+          "type": "shadow",
+          "shadowStyle": {
+            "color": "rgba(114, 243, 255, 0.10)"
+          }
+        }
+      },
+      "xAxis": {
+        "type": "category",
+        "boundaryGap": true,
+        "data": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "show": false
+        }
+      },
+      "yAxis": {
+        "type": "value",
+        "min": 0,
+        "max": 100,
+        "interval": 25,
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "rgba(255, 255, 255, 0.5)",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 10,
+          "margin": 4
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#465A64",
+            "width": 0.5
+          }
+        }
+      },
+      "graphic": [
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "00:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 15.82
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "02:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 49.67
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "04:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 83.52
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "06:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 117.37
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "08:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 151.22
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "10:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 185.07
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "12:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 218.92
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "14:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 252.77
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "16:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 286.62
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "18:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 320.47
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "20:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 354.32
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "22:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 388.17
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "24:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "right",
+            "textVerticalAlign": "bottom"
+          },
+          "right": 0
+        }
+      ],
+      "series": [
+        {
+          "type": "bar",
+          "name": "登机",
+          "barWidth": 10,
+          "data": [
+            80,
+            21,
+            26,
+            70,
+            83,
+            66,
+            43,
+            36,
+            22,
+            53,
+            80,
+            21,
+            26,
+            70,
+            83,
+            66,
+            43,
+            36,
+            36,
+            21,
+            21,
+            66,
+            43,
+            36
+          ],
+          "itemStyle": {
+            "color": {
+              "type": "linear",
+              "x": 0,
+              "y": 0,
+              "x2": 0,
+              "y2": 1,
+              "colorStops": [
+                {
+                  "offset": 0,
+                  "color": "#1890FF"
+                },
+                {
+                  "offset": 1,
+                  "color": "rgba(35,99,228,0)"
+                }
+              ]
+            }
+          },
+          "emphasis": {
+            "itemStyle": {
+              "color": {
+                "type": "linear",
+                "x": 0,
+                "y": 0,
+                "x2": 0,
+                "y2": 1,
+                "colorStops": [
+                  {
+                    "offset": 0,
+                    "color": "#1890FF"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "rgba(35,99,228,0)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trend-flight-control": {
+      "animation": false,
+      "backgroundColor": "transparent",
+      "textStyle": {
+        "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif"
+      },
+      "grid": {
+        "left": 21.75,
+        "top": 8,
+        "width": 420.25,
+        "height": 59.27,
+        "containLabel": false
+      },
+      "tooltip": {
+        "trigger": "axis",
+        "className": "pam-chart-tooltip",
+        "backgroundColor": "rgba(0, 22, 95, 0.92)",
+        "borderColor": "#72F3FF",
+        "borderWidth": 1,
+        "padding": [
+          6,
+          8
+        ],
+        "textStyle": {
+          "color": "#FFFFFF",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 12
+        },
+        "axisPointer": {
+          "type": "shadow",
+          "shadowStyle": {
+            "color": "rgba(114, 243, 255, 0.10)"
+          }
+        }
+      },
+      "xAxis": {
+        "type": "category",
+        "boundaryGap": true,
+        "data": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "show": false
+        }
+      },
+      "yAxis": {
+        "type": "value",
+        "min": 0,
+        "max": 100,
+        "interval": 25,
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "rgba(255, 255, 255, 0.5)",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 10,
+          "margin": 4
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#465A64",
+            "width": 0.5
+          }
+        }
+      },
+      "graphic": [
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "00:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 15.82
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "02:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 49.67
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "04:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 83.52
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "06:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 117.37
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "08:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 151.22
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "10:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 185.07
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "12:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 218.92
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "14:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 252.77
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "16:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 286.62
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "18:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 320.47
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "20:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 354.32
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "22:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 388.17
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "24:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "right",
+            "textVerticalAlign": "bottom"
+          },
+          "right": 0
+        }
+      ],
+      "series": [
+        {
+          "type": "bar",
+          "name": "航班控制",
+          "barWidth": 10,
+          "data": [
+            80,
+            21,
+            26,
+            70,
+            83,
+            66,
+            43,
+            36,
+            22,
+            53,
+            80,
+            21,
+            26,
+            70,
+            83,
+            66,
+            43,
+            36,
+            36,
+            21,
+            21,
+            66,
+            43,
+            36
+          ],
+          "itemStyle": {
+            "color": {
+              "type": "linear",
+              "x": 0,
+              "y": 0,
+              "x2": 0,
+              "y2": 1,
+              "colorStops": [
+                {
+                  "offset": 0,
+                  "color": "#1890FF"
+                },
+                {
+                  "offset": 1,
+                  "color": "rgba(35,99,228,0)"
+                }
+              ]
+            }
+          },
+          "emphasis": {
+            "itemStyle": {
+              "color": {
+                "type": "linear",
+                "x": 0,
+                "y": 0,
+                "x2": 0,
+                "y2": 1,
+                "colorStops": [
+                  {
+                    "offset": 0,
+                    "color": "#1890FF"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "rgba(35,99,228,0)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "device": {
+      "animation": false,
+      "backgroundColor": "transparent",
+      "textStyle": {
+        "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif"
+      },
+      "grid": {
+        "left": 21.75,
+        "top": 8,
+        "width": 420.25,
+        "height": 59.27,
+        "containLabel": false
+      },
+      "tooltip": {
+        "trigger": "axis",
+        "className": "pam-chart-tooltip",
+        "backgroundColor": "rgba(0, 22, 95, 0.92)",
+        "borderColor": "#72F3FF",
+        "borderWidth": 1,
+        "padding": [
+          6,
+          8
+        ],
+        "textStyle": {
+          "color": "#FFFFFF",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 12
+        },
+        "axisPointer": {
+          "type": "shadow",
+          "shadowStyle": {
+            "color": "rgba(114, 243, 255, 0.10)"
+          }
+        }
+      },
+      "xAxis": {
+        "type": "category",
+        "boundaryGap": true,
+        "data": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "show": false
+        }
+      },
+      "yAxis": {
+        "type": "value",
+        "min": 0,
+        "max": 100,
+        "interval": 25,
+        "axisLine": {
+          "show": false
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "rgba(255, 255, 255, 0.5)",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 10,
+          "margin": 4
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#465A64",
+            "width": 0.5
+          }
+        }
+      },
+      "graphic": [
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "00:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 15.82
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "02:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 49.67
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "04:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 83.52
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "06:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 117.37
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "08:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 151.22
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "10:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 185.07
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "12:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 218.92
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "14:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 252.77
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "16:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 286.62
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "18:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 320.47
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "20:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 354.32
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "22:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "left",
+            "textVerticalAlign": "bottom"
+          },
+          "left": 388.17
+        },
+        {
+          "type": "text",
+          "bottom": 0,
+          "silent": true,
+          "style": {
+            "text": "24:00",
+            "fill": "rgba(255, 255, 255, 0.5)",
+            "font": "8px \"Open Sans\", \"Microsoft YaHei\", Arial, sans-serif",
+            "textAlign": "right",
+            "textVerticalAlign": "bottom"
+          },
+          "right": 0
+        }
+      ],
+      "series": [
+        {
+          "type": "bar",
+          "name": "设备",
+          "barWidth": 10,
+          "data": [
+            95,
+            36,
+            41,
+            85,
+            98,
+            81,
+            58,
+            51,
+            38,
+            68,
+            95,
+            36,
+            41,
+            85,
+            98,
+            81,
+            58,
+            51,
+            51,
+            36,
+            36,
+            81,
+            58,
+            51
+          ],
+          "itemStyle": {
+            "color": {
+              "type": "linear",
+              "x": 0,
+              "y": 0,
+              "x2": 0,
+              "y2": 1,
+              "colorStops": [
+                {
+                  "offset": 0,
+                  "color": "#1890FF"
+                },
+                {
+                  "offset": 1,
+                  "color": "rgba(35,99,228,0)"
+                }
+              ]
+            }
+          },
+          "emphasis": {
+            "itemStyle": {
+              "color": {
+                "type": "linear",
+                "x": 0,
+                "y": 0,
+                "x2": 0,
+                "y2": 1,
+                "colorStops": [
+                  {
+                    "offset": 0,
+                    "color": "#1890FF"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "rgba(35,99,228,0)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "donut": {
+      "animation": false,
+      "backgroundColor": "transparent",
+      "textStyle": {
+        "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "className": "pam-chart-tooltip",
+        "formatter": "{b}: {c}% ({d}%)",
+        "backgroundColor": "rgba(0, 22, 95, 0.92)",
+        "borderColor": "#72F3FF",
+        "borderWidth": 1,
+        "padding": [
+          6,
+          8
+        ],
+        "textStyle": {
+          "color": "#FFFFFF",
+          "fontFamily": "'Open Sans', 'Microsoft YaHei', Arial, sans-serif",
+          "fontSize": 12
+        }
+      },
+      "series": [
+        {
+          "type": "pie",
+          "radius": [
+            "54%",
+            "69%"
+          ],
+          "center": [
+            "50%",
+            "50%"
+          ],
+          "startAngle": 90,
+          "clockwise": true,
+          "padAngle": 6,
+          "silent": true,
+          "avoidLabelOverlap": false,
+          "label": {
+            "show": false
+          },
+          "labelLine": {
+            "show": false
+          },
+          "itemStyle": {
+            "color": "rgba(114,242,255,0.15)",
+            "borderRadius": 1
+          },
+          "emphasis": {
+            "disabled": true
+          },
+          "data": [
+            {
+              "name": "tick-0",
+              "value": 1
+            },
+            {
+              "name": "tick-1",
+              "value": 1
+            },
+            {
+              "name": "tick-2",
+              "value": 1
+            },
+            {
+              "name": "tick-3",
+              "value": 1
+            },
+            {
+              "name": "tick-4",
+              "value": 1
+            },
+            {
+              "name": "tick-5",
+              "value": 1
+            },
+            {
+              "name": "tick-6",
+              "value": 1
+            },
+            {
+              "name": "tick-7",
+              "value": 1
+            },
+            {
+              "name": "tick-8",
+              "value": 1
+            },
+            {
+              "name": "tick-9",
+              "value": 1
+            },
+            {
+              "name": "tick-10",
+              "value": 1
+            },
+            {
+              "name": "tick-11",
+              "value": 1
+            },
+            {
+              "name": "tick-12",
+              "value": 1
+            },
+            {
+              "name": "tick-13",
+              "value": 1
+            },
+            {
+              "name": "tick-14",
+              "value": 1
+            },
+            {
+              "name": "tick-15",
+              "value": 1
+            },
+            {
+              "name": "tick-16",
+              "value": 1
+            },
+            {
+              "name": "tick-17",
+              "value": 1
+            },
+            {
+              "name": "tick-18",
+              "value": 1
+            },
+            {
+              "name": "tick-19",
+              "value": 1
+            },
+            {
+              "name": "tick-20",
+              "value": 1
+            },
+            {
+              "name": "tick-21",
+              "value": 1
+            },
+            {
+              "name": "tick-22",
+              "value": 1
+            },
+            {
+              "name": "tick-23",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "pie",
+          "radius": [
+            "76%",
+            "93%"
+          ],
+          "center": [
+            "50%",
+            "50%"
+          ],
+          "startAngle": 113,
+          "clockwise": true,
+          "padAngle": 2,
+          "stillShowZeroSum": true,
+          "avoidLabelOverlap": false,
+          "label": {
+            "show": false
+          },
+          "labelLine": {
+            "show": false
+          },
+          "itemStyle": {
+            "borderRadius": 4
+          },
+          "emphasis": {
+            "scale": false
+          },
+          "data": [
+            {
+              "name": "仅值机",
+              "value": 19,
+              "itemStyle": {
+                "color": "#FFFFFF"
+              }
+            },
+            {
+              "name": "仅改座",
+              "value": 20,
+              "itemStyle": {
+                "color": "#FFC700"
+              }
+            },
+            {
+              "name": "值机+加行李",
+              "value": 27,
+              "itemStyle": {
+                "color": "#72F3FF"
+              }
+            },
+            {
+              "name": "改座+加行李",
+              "value": 34,
+              "itemStyle": {
+                "color": "#1890FF"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

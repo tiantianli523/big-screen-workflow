@@ -6,6 +6,7 @@ const ASSET_KINDS = [
   'background',
   'decoration',
   'font',
+  'baseline',
 ] as const;
 
 const ASSET_STATUSES = ['archived', 'unavailable', 'missing', 'damaged'] as const;

@@ -1,0 +1,114 @@
+.donutCardActive {
+  box-shadow: 0 0 12px rgba(10, 240, 255, 0.35);
+  border: 1px solid rgba(10, 240, 255, 0.45);
+}
+
+.donutCard {
+  width: 224px;
+  height: 206px;
+  flex: none;
+  box-sizing: border-box;
+  /* 设计原型卡片 padding 16px 0（仅上下），内容行横向铺满卡片。 */
+  padding: 16px 0;
+  border-radius: 12px;
+  background: rgba(114, 243, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.donutHead {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.donutTitle {
+  color: #9ba3aa;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 10px;
+  line-height: 20.28px;
+  white-space: nowrap;
+}
+
+.donutTotal {
+  color: #ffffff;
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.donutContent {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 4px;
+  opacity: 0.8;
+  box-sizing: border-box;
+}
+
+.donutChart {
+  width: 95.59px;
+  height: 89.26px;
+  flex: none;
+}
+
+.donutLegend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: visible;
+}
+
+.donutLegendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 设计原型：padding 2px 0 2px 4px（无右 padding），数值自然宽右缘贴 row 右缘。 */
+  padding: 2px 0 2px 4px;
+  border-left: 1px solid #2363e4;
+  background: linear-gradient(90deg, rgba(35, 99, 228, 0.5) 0%, rgba(35, 99, 228, 0) 100%);
+}
+
+.donutLegendName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: #ffffff;
+  font-family: 'MiSans', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.donutLegendNameText {
+  width: 60px;
+  flex: none;
+  white-space: nowrap;
+}
+
+.donutDot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+}
+
+.donutLegendValue {
+  flex: none;
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: right;
+  white-space: nowrap;
+}

@@ -1,0 +1,94 @@
+.onlinePanel {
+  position: absolute;
+  left: 1440px;
+  top: 114px;
+  width: 456.13px;
+  height: 116px;
+  z-index: 10;
+}
+
+.onlineTitleWrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 456px;
+  height: 30px;
+}
+
+.onlineCard {
+  position: absolute;
+  top: 47px;
+  width: 215.56px;
+  height: 69px;
+}
+
+.onlineLeftCard {
+  left: 0;
+  z-index: 1;
+}
+
+.onlineRightCard {
+  left: 240.56px;
+  z-index: 0;
+}
+
+.onlineVector {
+  position: absolute;
+  display: block;
+}
+
+.onlineVectorBase {
+  left: 0;
+  top: 0;
+  width: 215.56px;
+  height: 67.5px;
+}
+
+.onlineVector226 {
+  left: 109.85px;
+  top: 0;
+  width: 98.45px;
+  height: 4.26px;
+}
+
+.onlineVector225 {
+  left: 75.65px;
+  top: 66px;
+  width: 48.71px;
+  height: 3px;
+}
+
+.onlineValueRow {
+  position: absolute;
+  top: 14px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.onlineLeftValueRow {
+  left: 80.94px;
+}
+
+.onlineRightValueRow {
+  left: 50.94px;
+}
+
+.onlinePeakLabel {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.onlineValue {
+  color: #ffffff;
+  font-family: 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 45px;
+  text-shadow: 0 4px 4px rgba(24, 144, 255, 0.4);
+}

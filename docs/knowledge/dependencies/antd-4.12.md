@@ -1,9 +1,9 @@
 ---
 name: antd-4-12
-description: Ant Design 4.12.3 已核实 API 与用法约束
+description: Ant Design 4.12.3 已核实 API 与用法约束（含 Table rowKey 稳定键要求）
 type: dependency
-tags: [antd, ui, button, input, modal, tabs, table, tag, select]
-verified_on: 2026-11-25
+tags: [antd, ui, button, input, modal, tabs, table, table-rowkey, tag, select]
+verified_on: 2026-11-29
 ---
 
 # Ant Design 4.12.3
@@ -15,13 +15,15 @@ verified_on: 2026-11-25
 ## 已核实 API
 
 - `import Button from 'antd/es/button'`：默认导出 Button；支持 `onClick`、`loading` 和 `data-testid` 透传。
+- `import ConfigProvider from 'antd/es/config-provider'`：`ConfigProviderProps` 支持 `autoInsertSpaceInButton?: boolean`（4.12 默认对两个汉字按钮自动插入空格，需要与设计字号精确一致时置为 `false`）。
 - `import 'antd/dist/antd.css'`：本模板的全局样式入口。
 - DatePicker 的 `value` 类型为 `Moment`，安装包类型明确使用 `PickerProps<Moment>`。
-- `import Select from 'antd/es/select'`：默认导出泛型 Select；`SelectProps<VT>` 支持 `value?: VT`、`defaultValue?: VT`、`options?: OptionsType`、`disabled?: boolean`、`placeholder?: ReactNode`、`showSearch?: boolean`、`allowClear?: boolean`，`onChange?: (value: VT, option: OptionsType[number] | OptionsType) => void`。`Select.Option` 已挂载，`OptionProps` 包含 `value?: RawValueType`、`disabled?: boolean` 和必需的 `children`。
+- `import Select from 'antd/es/select'`：默认导出泛型 Select；`SelectProps<VT>` 支持 `value?: VT`、`defaultValue?: VT`、`options?: OptionsType`、`disabled?: boolean`、`placeholder?: ReactNode`、`showSearch?: boolean`、`allowClear?: boolean`、`suffixIcon?: React.ReactNode`，`onChange?: (value: VT, option: OptionsType[number] | OptionsType) => void`。`Select.Option` 已挂载，`OptionProps` 包含 `value?: RawValueType`、`disabled?: boolean` 和必需的 `children`。
 - `import Input from 'antd/es/input'`：默认导出 Input，并挂载 `Input.TextArea`。`InputProps` 继承原生 input 属性（忽略并重定义 `size`、`prefix`、`type`），支持 `value`、`onChange`、`placeholder`、`disabled`、`maxLength`、`allowClear?: boolean`、`bordered?: boolean`、`onPressEnter?: KeyboardEventHandler<HTMLInputElement>`。
 - `Input.TextArea` 的 `TextAreaProps` 支持原生 textarea 的 `value`、`onChange`、`placeholder`、`disabled`、`maxLength`，另支持 `autoSize?: boolean | AutoSizeType`、`allowClear?: boolean`、`showCount?: boolean | { formatter({ count, maxLength }): string }`、`onPressEnter?: KeyboardEventHandler<HTMLTextAreaElement>`。
 - `import Modal from 'antd/es/modal'`：默认导出 Modal；`ModalProps` 支持 `visible?: boolean`、`title?: ReactNode | string`、`width?: string | number`、`footer?: ReactNode`、`confirmLoading?: boolean`、`destroyOnClose?: boolean`、`maskClosable?: boolean`、`keyboard?: boolean`、`afterClose?: () => void`、`onOk?: (e: MouseEvent<HTMLElement>) => void`、`onCancel?: (e: MouseEvent<HTMLElement>) => void`。本版本受控显隐属性是 `visible`，不是 Ant Design 5 的 `open`。
 - `import Tabs from 'antd/es/tabs'`：默认导出 Tabs，并挂载 `Tabs.TabPane`；`TabsProps` 支持 `activeKey?: string`、`defaultActiveKey?: string`、`animated?: boolean | AnimatedConfig`、`destroyInactiveTabPane?: boolean`、`onChange?: (activeKey: string) => void`。`TabPaneProps` 支持 `tab?: ReactNode`、`tabKey?: string`、`disabled?: boolean`、`forceRender?: boolean`、`destroyInactiveTabPane?: boolean`；本版本不要套用 Ant Design 5 的 `items` 写法。
+- `import Table from 'antd/es/table'`：`TableProps` 的 `rowKey?: string | GetRowKey<RecordType>`；`rowKey` 函数若使用 `(record, index)` 的 index 参数，4.12 会输出 `[antd: Table] index parameter of rowKey function is deprecated` 警告。数据行必须有稳定唯一 `id`（如 `row-1`），使用 `rowKey="id"`；不要用 index 作为键。
 
 ```tsx
 import Button from 'antd/es/button';

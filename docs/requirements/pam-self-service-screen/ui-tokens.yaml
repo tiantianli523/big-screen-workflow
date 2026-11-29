@@ -1,0 +1,369 @@
+schema_version: 1
+requirement_id: pam-self-service-screen
+design:
+  width: 1920
+  height: 1080
+source:
+  type: mastergo
+  file_id: "186189328653122"
+  layer_id: "0:213011"
+  page_id: "0:205356"
+  reference: ui-spec.md
+tokens:
+  colors:
+    page_bg_start: "#000E38"
+    page_bg_end: "#00165F"
+    primary_cyan: "#0AF0FF"
+    accent_cyan: "#72F3FF"
+    primary_blue: "#1890FF"
+    deep_blue: "#2363E4"
+    warning_yellow: "#FFC700"
+    text_primary: "#FFFFFF"
+    text_soft: "#FCFCFC"
+    text_muted: "#B8B8B8"
+    text_muted_alt: "#9B9B9B"
+    text_muted_blue: "#9BA3AA"
+    status_online: "#13A973"
+    status_offline: "#FF0000"
+    panel_card: "rgba(70,70,70,0.2)"
+    donut_card: "rgba(114,243,255,0.1)"
+    bubble_bg: "rgba(0,0,0,0.6)"
+    table_border: "rgba(10,240,255,0.3)"
+  typography:
+    page_title: { font_size: 42, line_height: 59, letter_spacing: 8.4, color: "#C9E0FF", font_family: "Alimama ShuHeiTi" }
+    clock: { font_size: 32, line_height: 42, font_weight: 700, color: "#FCFCFC", font_family: "Chakra Petch" }
+    section_title: { font_size: 18, line_height: 24, font_weight: 600, color: "#73BCFF", font_family: "MiSans" }
+    metric_value: { font_size: 28, line_height: 28, font_weight: 700, color: "#0AF0FF", font_family: "Chakra Petch" }
+    metric_label: { font_size: 14, line_height: 19, color: "#FFFFFF", font_family: "Open Sans" }
+    axis_label: { font_size: 8, line_height: 11, color: "rgba(255,255,255,0.5)", font_family: "Open Sans" }
+  spacing:
+    page_padding: 25
+    header_height: 96
+    panel_width: 456
+    panel_gap: 16
+    card_radius: 12
+    chart_plot_height: 59.27
+components:
+  - id: header-bar
+    source_layer_id: "0:213332"
+    preview_asset_id: cmp-header-bar
+    metrics:
+      size: { width: 1920, height: 96 }
+      background: "transparent; three decorative SVG wings"
+      colors: ["#FCFCFC", "#9B9B9B", "#B8B8B8", "#0AF0FF", "#C9E0FF"]
+      spacing: { gap: "8px", title_top: "10px", clock_left: "114px" }
+      typography:
+        - { fontSize: 42, lineHeight: 59, fontFamily: "Alimama ShuHeiTi", fontWeight: 400, color: "#C9E0FF", letterSpacing: 8.4 }
+        - { fontSize: 32, lineHeight: 42, fontFamily: "Chakra Petch", fontWeight: 700, color: "#FCFCFC" }
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FCFCFC" }
+        - { fontSize: 12, lineHeight: 16, fontFamily: "Open Sans", fontWeight: 400, color: "#B8B8B8" }
+  - id: filter-bar
+    source_layer_id: "0:213433"
+    preview_asset_id: cmp-filter-bar
+    metrics:
+      size: { width: 511, height: 40 }
+      background: "transparent; input rgba(35,99,228,0.3); button #2363E4"
+      colors: ["#FFFFFF", "#FCFCFC", "rgba(255,255,255,0.7)", "#2363E4", "rgba(35,99,228,0.3)"]
+      spacing: { input_width: "140px", button_width: "80px", height: "40px" }
+      typography:
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 12, lineHeight: 16, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.7)" }
+  - id: left-panel
+    source_layer_id: "0:213551"
+    preview_asset_id: cmp-left-panel
+    metrics:
+      size: { width: 456, height: 946 }
+      background: "transparent"
+      colors: ["#0AF0FF", "#FFFFFF", "#72F3FF", "#2363E4", "#FFC700", "#1890FF", "rgba(70,70,70,0.2)"]
+      spacing: { content_top: "42px", content_left: "2px", chart_gap: "16px", padding: "8px 4px" }
+      typography:
+        - { fontSize: 28, lineHeight: 28, fontFamily: "Chakra Petch", fontWeight: 700, color: "#0AF0FF" }
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 10, lineHeight: 13, fontFamily: "MiSans", fontWeight: 400, color: "#FFFFFF" }
+  - id: operation-metrics
+    source_layer_id: "0:213555"
+    preview_asset_id: cmp-operation-metrics
+    metrics:
+      size: { width: 446, height: 143 }
+      background: "transparent"
+      colors: ["#0AF0FF", "#FFFFFF", "rgba(252,252,252,0.3)"]
+      spacing: { padding_top: "16px", padding_bottom: "16px", gap: "4px" }
+      typography:
+        - { fontSize: 28, lineHeight: 28, fontFamily: "Chakra Petch", fontWeight: 700, color: "#0AF0FF" }
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+  - id: donut-cards
+    source_layer_id: "0:213790"
+    preview_asset_id: cmp-donut-card-single
+    metrics:
+      size: { width: 224, height: 206 }
+      background: "rgba(114,243,255,0.1); border-radius 12px"
+      colors: ["#FFFFFF", "#72F3FF", "#FFC700", "#1890FF", "#2363E4", "#9BA3AA"]
+      spacing: { padding: "16px", gap: "8px", card_gap: "4px" }
+      typography:
+        - { fontSize: 20, lineHeight: 26, fontFamily: "Chakra Petch", fontWeight: 700, color: "#FFFFFF" }
+        - { fontSize: 10, lineHeight: 13, fontFamily: "MiSans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 10, lineHeight: 13, fontFamily: "Chakra Petch", fontWeight: 700, color: "#72F3FF" }
+  - id: trend-chart-checkin
+    source_layer_id: "0:214017"
+    preview_asset_id: cmp-chart-checkin
+    metrics:
+      size: { width: 452, height: 132 }
+      background: "rgba(70,70,70,0.2); dashed #72F3FF top/bottom 2px"
+      colors: ["#FFFFFF", "#72F3FF", "#2363E4", "#465A64"]
+      spacing: { padding: "8px 4px", gap: "16px", plot_height: "59.27px" }
+      typography:
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 10, lineHeight: 14, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.5)" }
+        - { fontSize: 8, lineHeight: 11, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.5)" }
+  - id: trend-chart-boarding
+    source_layer_id: "0:214349"
+    preview_asset_id: cmp-chart-boarding
+    metrics:
+      size: { width: 452, height: 141 }
+      background: "rgba(70,70,70,0.2); dashed #72F3FF top/bottom 2px"
+      colors: ["#FFFFFF", "#72F3FF", "#2363E4", "#465A64"]
+      spacing: { padding: "8px 4px", gap: "16px", plot_height: "59.27px" }
+      typography:
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 10, lineHeight: 14, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.5)" }
+        - { fontSize: 8, lineHeight: 11, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.5)" }
+  - id: trend-chart-flight-control
+    source_layer_id: "0:214570"
+    preview_asset_id: cmp-chart-flight-control
+    metrics:
+      size: { width: 452, height: 141 }
+      background: "rgba(70,70,70,0.2); dashed #72F3FF top/bottom 2px"
+      colors: ["#FFFFFF", "#72F3FF", "#2363E4", "#465A64"]
+      spacing: { padding: "8px 4px", gap: "16px", plot_height: "59.27px" }
+      typography:
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 10, lineHeight: 14, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.5)" }
+        - { fontSize: 8, lineHeight: 11, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.5)" }
+  - id: terminal-scene
+    source_layer_id: "0:213190"
+    preview_asset_id: cmp-terminal-scene
+    metrics:
+      size: { width: 1098.14, height: 690.19 }
+      background: "transparent"
+      colors: ["#FFFFFF"]
+      spacing: { island_a_top: "151.69px", island_j_left: "275.27px", island_h_left: "622.64px", island_c_top: "373.16px" }
+      typography:
+        - { fontSize: 24, lineHeight: 33, fontFamily: "Open Sans", fontWeight: 700, color: "#FFFFFF" }
+  - id: island
+    source_layer_id: "0:213191"
+    preview_asset_id: cmp-island-a
+    metrics:
+      size: { width: 475.5, height: 317.03 }
+      background: "transparent; SVG base at top 53.47px"
+      colors: ["#FFFFFF"]
+      spacing: { kiosk_size: "70.54x126.66", base_top: "53.47px" }
+      typography:
+        - { fontSize: 24, lineHeight: 33, fontFamily: "Open Sans", fontWeight: 700, color: "#FFFFFF" }
+  - id: bubble
+    source_layer_id: "0:213485"
+    preview_asset_id: cmp-bubble-h01
+    metrics:
+      size: { width: 146, height: 94 }
+      background: "rgba(0,0,0,0.6)"
+      colors: ["#FCFCFC", "#13A973", "#FF0000", "#0AF0FF"]
+      spacing: { padding: "8px 12px", gap: "4px" }
+      typography:
+        - { fontSize: 16, lineHeight: 21, fontFamily: "Chakra Petch", fontWeight: 700, color: "#FCFCFC" }
+        - { fontSize: 12, lineHeight: 16, fontFamily: "Open Sans", fontWeight: 400, color: "#FCFCFC" }
+        - { fontSize: 10, lineHeight: 13, fontFamily: "Chakra Petch", fontWeight: 700, color: "#13A973" }
+  - id: bottom-table
+    source_layer_id: "0:213299"
+    preview_asset_id: cmp-bottom-table
+    metrics:
+      size: { width: 926, height: 237 }
+      background: "transparent; table border rgba(10,240,255,0.3)"
+      colors: ["#1890FF", "#FFFFFF", "#72F3FF", "rgba(10,240,255,0.3)"]
+      spacing: { table_top: "45px", row_height: "32px", title_height: "29px", radius: "8px" }
+      typography:
+        - { fontSize: 18, lineHeight: 24, fontFamily: "MiSans", fontWeight: 600, color: "#73BCFF" }
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+  - id: table-header
+    source_layer_id: "0:213303"
+    preview_asset_id: cmp-table-header
+    metrics:
+      size: { width: 924, height: 32 }
+      background: "transparent"
+      colors: ["#FFFFFF"]
+      spacing: { row_height: "32px" }
+      typography:
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+  - id: table-row
+    source_layer_id: "0:213307"
+    preview_asset_id: cmp-table-row
+    metrics:
+      size: { width: 924, height: 32 }
+      background: "transparent"
+      colors: ["#FFFFFF", "#72F3FF", "rgba(10,240,255,0.3)"]
+      spacing: { row_height: "32px" }
+      typography:
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+  - id: right-online-users
+    source_layer_id: "0:216166"
+    preview_asset_id: cmp-right-online-users
+    metrics:
+      size: { width: 456.13, height: 116 }
+      background: "transparent"
+      colors: ["#FFFFFF", "#1890FF", "rgba(24,144,255,0.4)", "rgba(255,255,255,0.6)"]
+      spacing: { item_top: "47px", gap: "7px" }
+      typography:
+        - { fontSize: 32, lineHeight: 45, fontFamily: "Chakra Petch", fontWeight: 600, color: "#FFFFFF" }
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.6)" }
+        - { fontSize: 18, lineHeight: 24, fontFamily: "MiSans", fontWeight: 600, color: "#73BCFF" }
+  - id: right-device-panel
+    source_layer_id: "0:214810"
+    preview_asset_id: cmp-right-device-panel
+    metrics:
+      size: { width: 456, height: 828 }
+      background: "transparent"
+      colors: ["#FFFFFF", "#0AF0FF", "#72F3FF", "#2363E4", "rgba(70,70,70,0.2)"]
+      spacing: { content_top: "38px", gap: "8px" }
+      typography:
+        - { fontSize: 28, lineHeight: 28, fontFamily: "Chakra Petch", fontWeight: 700, color: "#0AF0FF" }
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 16, lineHeight: 28, fontFamily: "MiSans", fontWeight: 500, color: "#0AF0FF" }
+  - id: device-chart
+    source_layer_id: "0:214814"
+    preview_asset_id: cmp-device-chart-boarding-pass
+    metrics:
+      size: { width: 452, height: 125 }
+      background: "rgba(70,70,70,0.2); dashed #72F3FF top/bottom 2px"
+      colors: ["#FFFFFF", "#0AF0FF", "#72F3FF", "#465A64"]
+      spacing: { padding: "6px 4px", gap: "4px", plot_height: "59.27px" }
+      typography:
+        - { fontSize: 28, lineHeight: 28, fontFamily: "Chakra Petch", fontWeight: 700, color: "#0AF0FF" }
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+        - { fontSize: 8, lineHeight: 11, fontFamily: "Open Sans", fontWeight: 400, color: "rgba(255,255,255,0.5)" }
+  - id: select
+    source_layer_id: "0:213773"
+    preview_asset_id: cmp-select
+    metrics:
+      size: { width: 140, height: 40 }
+      background: "transparent (antd default)"
+      colors: ["#FFFFFF", "#9BA3AA"]
+      spacing: { height: "40px" }
+      typography:
+        - { fontSize: 14, lineHeight: 19, fontFamily: "Open Sans", fontWeight: 400, color: "#FFFFFF" }
+special_components:
+  - id: header-bar-special
+    component_id: header-bar
+    preview_asset_id: cmp-header-bar
+    triggers: ["特殊背景/线框", "特殊文字效果", "复合视觉层级"]
+    layers:
+      - id: header-left-wing
+        role: decoration
+        source_layer_id: "0:213333"
+        resource_asset_ids: [res-header-left-wing]
+        preview_asset_id: sp-header-left-wing
+      - id: header-center-wing
+        role: decoration
+        source_layer_id: "0:213357"
+        resource_asset_ids: [res-header-center-wing]
+        preview_asset_id: sp-header-center-wing
+      - id: header-right-wing
+        role: decoration
+        source_layer_id: "0:213345"
+        resource_asset_ids: [res-header-right-wing]
+        preview_asset_id: sp-header-right-wing
+      - id: header-title
+        role: font
+        source_layer_id: "0:213427"
+      - id: header-logo
+        role: content
+        source_layer_id: "0:213418"
+        resource_asset_ids: [res-image-5]
+      - id: header-clock
+        role: font
+        source_layer_id: "0:213390"
+    acceptance_case_ids: [PAM-SC-HEADER-001]
+  - id: terminal-scene-special
+    component_id: terminal-scene
+    preview_asset_id: cmp-terminal-scene
+    triggers: ["复合视觉层级", "特殊背景/装饰", "独立锚点", "动态内容风险"]
+    layers:
+      - id: scene-backdrop
+        role: background
+        source_layer_id: "0:213015"
+        resource_asset_ids: [res-scene-glow]
+        preview_asset_id: sp-scene-glow
+      - id: island-base
+        role: decoration
+        source_layer_id: "0:213192"
+        resource_asset_ids: [res-island-base]
+        preview_asset_id: sp-island-base
+      - id: island-decor
+        role: decoration
+        source_layer_id: "0:213207"
+        resource_asset_ids: [res-island-decor]
+        preview_asset_id: sp-island-decor
+      - id: kiosk-normal
+        role: content
+        source_layer_id: "0:213197"
+        resource_asset_ids: [res-kiosk-normal]
+      - id: kiosk-fault
+        role: content
+        source_layer_id: "0:213206"
+        resource_asset_ids: [res-kiosk-fault]
+      - id: island-label
+        role: font
+        source_layer_id: "0:213212"
+    acceptance_case_ids: [PAM-SC-SCENE-001]
+  - id: operation-gauge-special
+    component_id: operation-metrics
+    preview_asset_id: sp-gauge-1
+    triggers: ["复合视觉层级", "特殊背景/发光", "动态内容风险"]
+    layers:
+      - id: gauge-glow
+        role: decoration
+        source_layer_id: "0:213557"
+        resource_asset_ids: [res-gauge-ellipse-141, res-gauge-ellipse-139]
+      - id: gauge-rings
+        role: decoration
+        source_layer_id: "0:213560"
+        resource_asset_ids: [res-gauge-ellipse-152, res-gauge-ellipse-142, res-gauge-ellipse-143]
+      - id: gauge-union
+        role: decoration
+        source_layer_id: "0:213574"
+        resource_asset_ids: [res-gauge-union, res-gauge-union-2]
+      - id: gauge-value
+        role: font
+        source_layer_id: "0:213622"
+    acceptance_case_ids: [PAM-SC-GAUGE-001]
+  - id: device-bubble-special
+    component_id: bubble
+    preview_asset_id: cmp-bubble-h01
+    triggers: ["独立锚点", "复合视觉层级", "动态内容风险"]
+    layers:
+      - id: bubble-pointer
+        role: decoration
+        source_layer_id: "0:213487"
+        resource_asset_ids: [res-bubble-pointer-h01, res-bubble-pointer-a01]
+        preview_asset_id: sp-bubble-pointer-h01
+      - id: bubble-panel
+        role: background
+        source_layer_id: "0:213485"
+      - id: bubble-text
+        role: font
+        source_layer_id: "0:213497"
+    acceptance_case_ids: [PAM-SC-BUBBLE-001]
+  - id: donut-card-special
+    component_id: donut-cards
+    preview_asset_id: cmp-donut-card-single
+    triggers: ["复合视觉层级", "特殊背景/线框", "动态内容风险"]
+    layers:
+      - id: donut-arcs
+        role: decoration
+        source_layer_id: "0:213807"
+        resource_asset_ids: [res-donut-single, res-donut-multi]
+        preview_asset_id: sp-donut-ring-single
+      - id: donut-ticks
+        role: decoration
+        source_layer_id: "0:213807"
+      - id: donut-legend
+        role: font
+        source_layer_id: "0:213834"
+    acceptance_case_ids: [PAM-SC-DONUT-001]

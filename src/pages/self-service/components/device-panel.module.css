@@ -1,0 +1,19 @@
+.devicePanelRoot {
+  position: absolute;
+  left: 1443px;
+  top: 243px;
+  width: 456px;
+  height: 828px;
+  z-index: 9;
+}
+
+.devicePanelContent {
+  position: absolute;
+  left: 3px;
+  top: 38px;
+  width: 452px;
+  height: 790px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

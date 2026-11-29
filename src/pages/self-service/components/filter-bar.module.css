@@ -1,0 +1,164 @@
+.filterBarRoot {
+  position: absolute;
+  left: 912px;
+  top: 118px;
+  width: 511px;
+  height: 40px;
+  display: flex;
+  align-items: stretch;
+  z-index: 5;
+}
+
+.filterSegment {
+  position: relative;
+  width: 97px;
+  height: 40px;
+  flex: none;
+  overflow: hidden;
+}
+
+.filterSelect {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+.filterSelect :global(.ant-select-selector) {
+  height: 40px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.filterSelect :global(.ant-select-selector) :global(.ant-select-selection-item),
+.filterSelect :global(.ant-select-selector) :global(.ant-select-selection-placeholder) {
+  position: absolute;
+  top: 50%;
+  right: auto;
+  left: 12px;
+  transform: translateY(-50%);
+  padding: 0;
+  color: #ffffff !important;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px !important;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.filterTerminal :global(.ant-select-selector) :global(.ant-select-selection-item),
+.filterTerminal :global(.ant-select-selector) :global(.ant-select-selection-placeholder) {
+  left: 9px;
+}
+
+.filterStatus :global(.ant-select-selector) :global(.ant-select-selection-item),
+.filterStatus :global(.ant-select-selector) :global(.ant-select-selection-placeholder) {
+  left: 12px;
+}
+
+.filterSelect :global(.ant-select-arrow) {
+  position: absolute;
+  top: 8px;
+  right: auto;
+  left: 48.016px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fcfcfc;
+  font-size: 0;
+  line-height: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.filterTerminal :global(.ant-select-arrow) {
+  left: 51px;
+}
+
+.filterStatus :global(.ant-select-arrow) {
+  left: 68px;
+}
+
+.arrowTriangle {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #fcfcfc;
+}
+
+.filterSearchBox {
+  position: relative;
+  width: 140px;
+  height: 40px;
+  flex: none;
+  box-sizing: border-box;
+  background: rgba(35, 99, 228, 0.3);
+  border: 1px solid rgba(114, 243, 255, 0.5);
+  border-right: 0;
+  border-radius: 5px 0 0 5px;
+}
+
+.filterSearchIcon {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.filterSearchInput {
+  position: absolute;
+  left: 46px;
+  top: 12px;
+  width: 84px;
+  height: 16px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+.filterSearchInput::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.filterSearchButton {
+  width: 80px;
+  height: 40px;
+  flex: none;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none !important;
+  border-radius: 0 5px 5px 0 !important;
+  background: #2363e4 !important;
+  color: #ffffff !important;
+  font-family: 'Open Sans', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  box-shadow: none !important;
+}
+
+.filterSearchButton:hover,
+.filterSearchButton:focus {
+  background: #2363e4 !important;
+  color: #ffffff !important;
+}
